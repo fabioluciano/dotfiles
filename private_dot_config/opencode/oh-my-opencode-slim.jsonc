@@ -42,10 +42,16 @@
   "agents": {
     "orchestrator": {
       "model": [
-        { "id": "anthropic/claude-sonnet-5-5", "variant": "medium" },
+        {
+          "id": "anthropic/claude-sonnet-5-5",
+          "variant": "medium"
+        },
         "google/antigravity-claude-sonnet-5-5-medium",
         "google/antigravity-claude-sonnet-4-6",
-        { "id": "openai/gpt-6.1-terra", "variant": "medium" },
+        {
+          "id": "openai/gpt-6.1-terra",
+          "variant": "medium"
+        },
         "google/antigravity-gemini-3.8-flash-medium",
         "minimax-coding-plan/MiniMax-M3",
         "xiaomi-token-plan-sgp/mimo-v2.6-pro"
@@ -56,10 +62,16 @@
     },
     "oracle": {
       "model": [
-        { "id": "anthropic/claude-opus-5-5", "variant": "high" },
+        {
+          "id": "anthropic/claude-opus-5-5",
+          "variant": "high"
+        },
         "google/antigravity-claude-opus-5-5-high",
         "google/antigravity-claude-opus-4-6-thinking",
-        { "id": "openai/gpt-6.1-terra", "variant": "high" },
+        {
+          "id": "openai/gpt-6.1-terra",
+          "variant": "high"
+        },
         "google/antigravity-gemini-3.8-flash-medium",
         "minimax-coding-plan/MiniMax-M3",
         "xiaomi-token-plan-sgp/mimo-v2.6-pro"
@@ -70,10 +82,16 @@
     },
     "council": {
       "model": [
-        { "id": "anthropic/claude-sonnet-5-5", "variant": "medium" },
+        {
+          "id": "anthropic/claude-sonnet-5-5",
+          "variant": "medium"
+        },
         "google/antigravity-claude-sonnet-5-5-medium",
         "google/antigravity-claude-sonnet-4-6",
-        { "id": "openai/gpt-6.1-terra", "variant": "medium" },
+        {
+          "id": "openai/gpt-6.1-terra",
+          "variant": "medium"
+        },
         "google/antigravity-gemini-3.8-flash-medium",
         "minimax-coding-plan/MiniMax-M3",
         "xiaomi-token-plan-sgp/mimo-v2.6-pro"
@@ -84,10 +102,16 @@
     },
     "designer": {
       "model": [
-        { "id": "anthropic/claude-sonnet-5-5", "variant": "medium" },
+        {
+          "id": "anthropic/claude-sonnet-5-5",
+          "variant": "medium"
+        },
         "google/antigravity-claude-sonnet-5-5-medium",
         "google/antigravity-claude-sonnet-4-6",
-        { "id": "openai/gpt-6.1-terra", "variant": "medium" },
+        {
+          "id": "openai/gpt-6.1-terra",
+          "variant": "medium"
+        },
         "google/antigravity-gemini-3.8-flash-medium",
         "minimax-coding-plan/MiniMax-M3",
         "xiaomi-token-plan-sgp/mimo-v2.6-pro"
@@ -104,8 +128,14 @@
         "opencode/beam-free",
         "opencode/glm-5.3-flash-free",
         "google/antigravity-gemini-3.8-flash-low",
-        { "id": "anthropic/claude-sonnet-5-5", "variant": "low" },
-        { "id": "openai/gpt-6-luna", "variant": "low" },
+        {
+          "id": "anthropic/claude-sonnet-5-5",
+          "variant": "low"
+        },
+        {
+          "id": "openai/gpt-6-luna",
+          "variant": "low"
+        },
         "minimax-coding-plan/MiniMax-M3.1-Flash",
         "xiaomi-token-plan-sgp/mimo-v2.6-flash"
       ],
@@ -121,8 +151,14 @@
         "opencode/beam-free",
         "opencode/glm-5.3-flash-free",
         "google/antigravity-gemini-3.8-flash-low",
-        { "id": "anthropic/claude-haiku-5-5", "variant": "low" },
-        { "id": "openai/gpt-6-luna", "variant": "low" },
+        {
+          "id": "anthropic/claude-haiku-5-5",
+          "variant": "low"
+        },
+        {
+          "id": "openai/gpt-6-luna",
+          "variant": "low"
+        },
         "minimax-coding-plan/MiniMax-M3.1-Flash",
         "xiaomi-token-plan-sgp/mimo-v2.6-flash"
       ],
@@ -138,8 +174,14 @@
         "opencode/glm-5.3-flash-free",
         "opencode/beam-free",
         "google/antigravity-gemini-3.8-flash-low",
-        { "id": "anthropic/claude-haiku-5-5", "variant": "low" },
-        { "id": "openai/gpt-6-luna", "variant": "low" },
+        {
+          "id": "anthropic/claude-haiku-5-5",
+          "variant": "low"
+        },
+        {
+          "id": "openai/gpt-6-luna",
+          "variant": "low"
+        },
         "minimax-coding-plan/MiniMax-M3.1-Flash",
         "xiaomi-token-plan-sgp/mimo-v2.6-flash"
       ],

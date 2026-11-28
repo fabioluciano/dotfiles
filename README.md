@@ -411,6 +411,10 @@ For persistent model changes, edit `modelRoles` in the source template and run
 `chezmoi apply ~/.omp/agent/config.yml`. There is no provider matrix or profile
 synchronization; models and endpoints come from the native OMP catalog. OMP extensions are listed in `dot_OmpPlugins`.
 
+CodeGraph's CLI is managed by mise and exposed to OMP as an MCP server
+(`codegraph serve --mcp` in `mcp.json`). Run `codegraph init` in each project
+to build its local index; auto-sync keeps it fresh.
+
 Retired configuration files are removed through `.chezmoiremove`; session
 history and authentication stores are preserved. Removing a package from a
 manifest prevents future installation but does not uninstall an existing copy;

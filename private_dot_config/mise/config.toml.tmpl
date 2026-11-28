@@ -30,6 +30,7 @@ pandoc = "latest"
 uv = "latest"
 usage = "latest"
 pre-commit = "latest"
+"aqua:google-antigravity/antigravity-cli" = "latest" # agy — Antigravity CLI
 
 # Node/Python tooling (moved off Homebrew so mise owns the versions)
 pnpm = "latest"
@@ -38,6 +39,7 @@ pnpm = "latest"
 pipx = "latest"             # note: `uv tool` / `uvx` already cover this
 "npm:typescript" = "latest"
 "npm:skills" = "latest"
+"npm:@colbymchenry/codegraph" = "latest"
 "npm:@fission-ai/openspec" = "latest"
 "npm:@andymatuschak/note-link-janitor" = { version = "latest", allow_low_downloads = true }
 opencode = "latest"
@@ -47,13 +49,12 @@ claude = "latest"
 # Python-based servers pin the interpreter: a venv symlinks bin/python to the
 # python install path, so a python minor bump (3.14 -> 3.15) leaves the venv
 # pointing at an interpreter that cannot see its lib/python3.14 site-packages.
-"pypi:serena-agent" = { version = "latest", python = "3.14" }
 "pipx:mcp-server-git" = { version = "latest", python = "3.14" }
 "npm:@upstash/context7-mcp" = "latest"
 "npm:@playwright/mcp" = "latest"
 "npm:@modelcontextprotocol/server-sequential-thinking" = "latest"
 "npm:kubernetes-mcp-server" = "latest"
-"pipx:headroom-ai" = { version = "latest", extras = "mcp", python = "3.14" }
+"pipx:headroom-ai" = { version = "latest", extras = "mcp,proxy,code,ml", python = "3.14" }
 "go:github.com/hashicorp/terraform-mcp-server/cmd/terraform-mcp-server" = "latest" # Terraform — no auth tokens needed
 "aqua:github/github-mcp-server" = "latest" # GitHub MCP server
 

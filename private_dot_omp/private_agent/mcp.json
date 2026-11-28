@@ -4,18 +4,17 @@
     "github"
   ],
   "mcpServers": {
-    "serena": {
-      "command": "serena",
+    "codegraph": {
+      "command": "codegraph",
       "args": [
-        "start-mcp-server",
-        "--context",
-        "ide",
-        "--project-from-cwd",
-        "--open-web-dashboard",
-        "false"
+        "serve",
+        "--mcp",
+        "--no-telemetry"
       ],
-      "timeout": 60000,
-      "instructions": false
+      "env": {
+        "CODEGRAPH_MCP_TOOLS": "explore,node,search,callers,callees,impact,files,status"
+      },
+      "timeout": 15000
     },
     "context7": {
       "command": "context7-mcp",

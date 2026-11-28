@@ -57,7 +57,7 @@ Library/Application Support/Maka/workspaces/default/credential-vault.json
 Library/Application Support/Maka/workspaces/default/credentials.json
 Library/Application Support/Maka/workspaces/default/mcp.json
 Library/Application Support/Maka/workspaces/default/settings.json
-.omp/agent/models.yml
 reasonix.toml
 .config/compiz-1
 .config/cortexkit
+.omp/agent/extensions/codegraph-status.ts

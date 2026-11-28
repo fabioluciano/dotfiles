@@ -3,23 +3,34 @@
   "mcp": {
     "rea": {
       "type": "local",
-      "command": ["mise", "exec", "node@26.12.1", "--", "npx", "--yes", "rea-agents@6.8.0", "mcp"]
-    },
-    "serena": {
-      "type": "local",
-      "command": ["serena", "start-mcp-server", "--context", "ide", "--project-from-cwd", "--open-web-dashboard", "false"]
+      "command": [
+        "mise",
+        "exec",
+        "node@26.12.1",
+        "--",
+        "npx",
+        "--yes",
+        "rea-agents@6.8.0",
+        "mcp"
+      ]
     },
     "context7": {
       "type": "local",
-      "command": ["context7-mcp"]
+      "command": [
+        "context7-mcp"
+      ]
     },
     "sequential-thinking": {
       "type": "local",
-      "command": ["mcp-server-sequential-thinking"]
+      "command": [
+        "mcp-server-sequential-thinking"
+      ]
     },
     "git": {
       "type": "local",
-      "command": ["mcp-server-git"]
+      "command": [
+        "mcp-server-git"
+      ]
     },
     "gh_grep": {
       "type": "remote",
@@ -27,15 +38,22 @@
     },
     "terraform": {
       "type": "local",
-      "command": ["terraform-mcp-server"]
+      "command": [
+        "terraform-mcp-server"
+      ]
     },
     "playwright": {
       "type": "local",
-      "command": ["playwright-mcp"]
+      "command": [
+        "playwright-mcp"
+      ]
     },
     "github": {
       "type": "local",
-      "command": ["github-mcp-server", "stdio"]
+      "command": [
+        "github-mcp-server",
+        "stdio"
+      ]
     },
     "headroom": {
       "enabled": false

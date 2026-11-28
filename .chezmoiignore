@@ -85,7 +85,6 @@ keys/
 .codewhale/
 .mimocode/
 .cortexkit/
-.serena/
 .beads/
 .beads.gate.lock
 .code-review-graph/

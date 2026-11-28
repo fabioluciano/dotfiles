@@ -5,8 +5,8 @@
 Whenever starting work in a session or addressing a repository-related task:
 
 1. **Read the repository conventions first** — the project's own `AGENTS.md`, docs and build files, before exploring or changing code.
-2. **Search before opening** — locate the relevant files with `grep`/`glob` (or `xd://ast_grep` for structure); never open guessed paths.
-3. **Call only tools that exist in this session** — MCP server tools are invoked by their full name (`mcp__<server>_<tool>`), **not** through `read xd://...`. `read xd://<tool>` only resolves the built-in devices (`lsp`, `ast_grep`, `github`, `debug`, `checkpoint`, `rewind`, `security_scan`) and the MCP tools listed in this session's inventory. A tool that is not listed does not exist: skip it, and never retry it with another spelling.
+2. **Search before opening** — locate the relevant files with `mcp__codegraph_explore` when the project is indexed, else `grep`/`glob` (or `ast_grep` for structure); never open guessed paths.
+3. **Call only tools that exist in this session** — every tool, MCP included, is a native top-level tool in the session's inventory; call it directly by its exact name (MCP tools: `mcp__<server>_<tool>`), never through `bash` or `read`. A tool that is not listed does not exist: skip it, and never retry it with another spelling.
 
 ---
 
@@ -19,19 +19,19 @@ Whenever starting work in a session or addressing a repository-related task:
 
 ## Do not hallucinate!
 
-**Do not hallucinate!** Never invent APIs, functions, flags, file paths, commands, tool names or tool parameters without verification. Verify with the session's tools first: `grep`/`glob`/`read` and `xd://lsp` for the repository, `context7` for library documentation, `serena` for symbols. If you could not verify something, say "I don't know" or mark it as inference. Ground every claim in evidence you actually observed; never report a result you did not see.
+**Do not hallucinate!** Never invent APIs, functions, flags, file paths, commands, tool names or tool parameters without verification. Verify with the session's tools first: `grep`/`glob`/`read` and `lsp` for the repository, `context7` for library documentation, `codegraph` for code structure. If you could not verify something, say "I don't know" or mark it as inference. Ground every claim in evidence you actually observed; never report a result you did not see.
 
 ---
 
 ## Tool Selection Principles
 
-- **Code search**: `grep` (regex over files), `glob` (names/structure), `xd://ast_grep` (AST patterns), `xd://lsp` (definitions, references, diagnostics, hover).
+- **Code search**: `mcp__codegraph_*` (indexed structure, see below), `grep` (regex over files), `glob` (names/structure), `ast_grep` (AST patterns), `lsp` (definitions, references, diagnostics, hover).
 - **Files**: `read` with a line-range selector for inspection, `edit` for surgical changes, `write` only for new files or full rewrites.
 - **Shell**: `bash` only for build, tests, linters, package managers and git.
-- **MCP servers (ALWAYS use the ones available)**: when a mounted MCP server fits the task, you MUST use it instead of guessing or falling back to a weaker tool. Check the session's tool inventory at the start of every task. Tools are named `mcp__<server>_<tool>` (server and tool lowercased, `-` replaced by `_`, e.g. `mcp__context7_resolve_library_id`).
+- **MCP servers (ALWAYS use the ones available)**: when an MCP server fits the task, you MUST use it instead of guessing or falling back to a weaker tool. MCP tools are native tools named `mcp__<server>_<tool>` (server and tool lowercased, `-` replaced by `_`, e.g. `mcp__context7_resolve_library_id`); call them directly like `read` or `grep`.
 - **Strict Schema Adherence (Zero Parameter Hallucination)**: never invoke an MCP tool with guessed names or parameters. The session's tool inventory is the only source of truth for names and schemas; a tool that is not listed there does not exist: skip it and do not probe it through another path.
 - **Which server for what** (use whichever of these is mounted):
-  - `serena`: semantic code navigation (symbols, references, call graphs). Call `mcp__serena_initial_instructions` before the first Serena use.
+  - `codegraph`: in a project with a `.codegraph/` index, call `mcp__codegraph_explore` first to locate and understand code (how X works, where X is, impact of a change, call paths) instead of exploratory `grep`/`read`. Before editing, `read` the exact line range it pointed to: `edit` needs the `[FILE#TAG]` snapshot only `read` produces. Narrower tools: `mcp__codegraph_node` (one symbol or file), `_search`, `_callers`, `_callees`, `_impact`, `_files`, `_status`. No index (the `omp` wrapper normally runs `codegraph init`) or empty result: fall back to `grep`/`read`/`lsp`.
   - `context7`: current library/framework/SDK/CLI documentation, even for well-known ones; prefer it over memory and over web search.
   - `sequential-thinking`: ambiguous multi-step problems and architecture trade-offs.
   - `gh_grep`: real-world public code examples (literal code syntax queries only).

@@ -3,5 +3,13 @@ export PONYTAIL_DEFAULT_MODE=ultra
 
 omp() {
     zsh-load-tokens
+    # Indexa o repositório git na primeira vez (CodeGraph); nunca $HOME nem fora de git.
+    local root
+    if command -v codegraph >/dev/null 2>&1 \
+        && root=$(git rev-parse --show-toplevel 2>/dev/null) \
+        && [[ "$root" != "$HOME" && ! -d "$root/.codegraph" ]]; then
+        print -u2 "codegraph: indexando $root"
+        codegraph init --yes "$root" >&2 || print -u2 "codegraph: init falhou"
+    fi
     command omp "$@"
 }

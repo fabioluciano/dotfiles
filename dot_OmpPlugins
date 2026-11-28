@@ -6,9 +6,16 @@
 # Para remover: `omp plugin uninstall <nome>` e tire a linha do manifest.
 #
 
-# Ponytail (regras de "senior dev preguiçoso" + skills) — instalado via marketplace
-ponytail@ponytail
-
 # Superpowers (obra) — skills + runtime bootstrap para agentes de código;
 # pacote pi (`pi.extensions` + `pi.skills`), instalado via spec git.
 github:obra/superpowers
+
+
+# Ponytail
+ponytail@ponytail
+# Caveman
+pi-caveman
+# Headroom
+@casualjim/pi-headroom
+# RTK
+pi-rtk-optimizer

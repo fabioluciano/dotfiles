@@ -1,5 +1,3 @@
-Include /Users/fabioluciano/.colima/ssh_config
-
 Host *
 AddKeysToAgent yes
 IdentitiesOnly yes
