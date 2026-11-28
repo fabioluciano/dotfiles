@@ -1,0 +1,6 @@
+{
+  "baseUrl": "http://127.0.0.1:8787",
+  "mode": "silent",
+  "minContextTokens": 10000,
+  "minMessageChars": 1000
+}
