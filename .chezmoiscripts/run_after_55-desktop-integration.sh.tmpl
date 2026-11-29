@@ -11,9 +11,6 @@ warn() { printf ':: warning: %s\n' "$*" >&2; }
 # ambiente gráfico para o systemd --user.
 if command -v systemctl >/dev/null 2>&1 && [[ -n "${XDG_RUNTIME_DIR:-}" ]]; then
     systemctl --user daemon-reload || warn "não foi possível recarregar as unidades de usuário"
-    if command -v espanso >/dev/null 2>&1 && systemctl --user cat espanso.service >/dev/null 2>&1; then
-        systemctl --user enable --now espanso.service || warn "não foi possível habilitar espanso.service"
-    fi
     if command -v vicinae >/dev/null 2>&1 && systemctl --user cat vicinae.service >/dev/null 2>&1; then
         systemctl --user enable --now vicinae.service || warn "não foi possível habilitar vicinae.service"
     fi

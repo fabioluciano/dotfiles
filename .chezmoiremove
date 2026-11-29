@@ -61,3 +61,4 @@ reasonix.toml
 .config/compiz-1
 .config/cortexkit
 .omp/agent/extensions/codegraph-status.ts
+.config/espanso
