@@ -1,0 +1,17 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+# Recarrega e habilita o proxy Headroom no systemd do usuário.
+set -euo pipefail
+
+warn() { printf ':: warning: %s\n' "$*" >&2; }
+
+headroom_bin="$HOME/.local/share/mise/installs/pipx-headroom-ai/latest/bin/headroom"
+if ! command -v systemctl >/dev/null 2>&1 || [[ -z "${XDG_RUNTIME_DIR:-}" ]] || [[ ! -x "$headroom_bin" ]]; then
+    exit 0
+fi
+
+systemctl --user daemon-reload || warn "não foi possível recarregar as unidades de usuário"
+if systemctl --user cat headroom-proxy.service >/dev/null 2>&1; then
+    systemctl --user enable --now headroom-proxy.service || warn "não foi possível habilitar headroom-proxy.service"
+fi
+{{- end -}}

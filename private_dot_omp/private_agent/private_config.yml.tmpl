@@ -23,7 +23,7 @@ modelRoles:
   task: openai-codex/gpt-6-luna:medium
   advisor: openai-codex/gpt-6-luna:medium
   memory: openai-codex/gpt-6-luna:low
-  judge: opencode-zen/jev-1.13:auto
+  judge: cloudflare-workers-ai/@cf/cloudflare/clef
   web: web/parallel
 advisor:
   enabled: true
@@ -35,68 +35,98 @@ retry:
   waitForUsageReset: false
   maxRetries: 2
   maxDelayMs: 10000
-  rateLimitWalksChain: false
+  rateLimitWalksChain: true
   fallbackChains:
     default:
-      - "kiro/gpt-5.6-terra:medium"
-      - "anthropic/claude-sonnet-5-5:medium"
-      - "minimax-code/MiniMax-M3:medium"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-pro:medium"
+      - "opencode-go/gpt-6-luna:auto"
+      - "xai-oauth/grok-4.7:auto"
+      - "github-copilot/gpt-5.4-nano"
+      - "kiro/claude-opus-5.5:auto"
+      - "anthropic/claude-opus-5-5:auto"
+      - "minimax-code/MiniMax-M3.1-Flash:auto"
+      - "opencode-go/hy4-flash-free:auto"
     smol:
-      - "kiro/gpt-5.6-luna:low"
+      - "opencode-go/gpt-6-luna:low"
+      - "xai-oauth/grok-4.7:low"
+      - "github-copilot/gpt-4o-mini"
+      - "kiro/claude-haiku-5.5:low"
       - "anthropic/claude-haiku-5-5:low"
       - "minimax-code/MiniMax-M3.1-Flash:low"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
+      - "opencode-go/hy4-flash-free:low"
     slow:
-      - "kiro/gpt-5.6-terra:high"
-      - "anthropic/claude-opus-5-5:high"
+      - "opencode-go/gpt-6-luna:high"
+      - "xai-oauth/grok-4.7:high"
+      - "github-copilot/gpt-5.4-nano:high"
+      - "kiro/claude-sonnet-5.5:high"
+      - "anthropic/claude-sonnet-5-5:high"
       - "minimax-code/MiniMax-M3:high"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-pro:high"
+      - "opencode-go/hy4-flash-free:high"
     vision:
-      - "kiro/gpt-5.6-terra:medium"
-      - "anthropic/claude-sonnet-5-5:medium"
-      - "minimax-code/MiniMax-M3:medium"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-pro:medium"
-    plan:
-      - "kiro/gpt-5.6-terra:high"
-      - "anthropic/claude-opus-5-5:high"
-      - "minimax-code/MiniMax-M3:high"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-pro:high"
-    designer:
-      - "kiro/gpt-5.6-terra:medium"
-      - "anthropic/claude-sonnet-5-5:medium"
-      - "minimax-code/MiniMax-M3:medium"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-pro:medium"
-    commit:
-      - "kiro/gpt-5.6-luna:low"
-      - "anthropic/claude-haiku-5-5:low"
-      - "minimax-code/MiniMax-M3.1-Flash:low"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
-    tiny:
-      - "kiro/gpt-5.6-luna:low"
-      - "anthropic/claude-haiku-5-5:low"
-      - "minimax-code/MiniMax-M3.1-Flash:low"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
-    task:
-      - "kiro/gpt-5.6-terra:medium"
-      - "anthropic/claude-sonnet-5-5:medium"
-      - "minimax-code/MiniMax-M3:medium"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-pro:medium"
-    advisor:
-      - "kiro/gpt-5.6-terra:medium"
+      - "opencode-go/gpt-6-luna:medium"
+      - "xai-oauth/grok-4.7:medium"
+      - "github-copilot/gpt-5.4-nano:medium"
+      - "kiro/claude-opus-5.5:medium"
       - "anthropic/claude-haiku-5-5:medium"
       - "minimax-code/MiniMax-M3.1-Flash:medium"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
-    memory:
-      - "kiro/gpt-5.6-luna:low"
+      - "opencode-go/hy4-flash-free:medium"
+    plan:
+      - "opencode-go/gpt-6-luna:high"
+      - "xai-oauth/grok-4.7:high"
+      - "github-copilot/gpt-5.4-nano:high"
+      - "kiro/claude-sonnet-5.5:high"
+      - "anthropic/claude-sonnet-5-5:high"
+      - "minimax-code/MiniMax-M3:high"
+      - "opencode-go/hy4-flash-free:high"
+    designer:
+      - "opencode-go/gpt-6-luna:medium"
+      - "xai-oauth/grok-4.7:medium"
+      - "github-copilot/gpt-5.4-nano:medium"
+      - "kiro/claude-opus-5.5:medium"
+      - "anthropic/claude-haiku-5-5:medium"
+      - "minimax-code/MiniMax-M3.1-Flash:medium"
+      - "opencode-go/hy4-flash-free:medium"
+    commit:
+      - "opencode-go/gpt-6-luna:low"
+      - "xai-oauth/grok-4.7:low"
+      - "github-copilot/gpt-4o-mini"
+      - "kiro/claude-haiku-5.5:low"
       - "anthropic/claude-haiku-5-5:low"
       - "minimax-code/MiniMax-M3.1-Flash:low"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
+      - "opencode-go/hy4-flash-free:low"
+    tiny:
+      - "opencode-go/gpt-6-luna:low"
+      - "xai-oauth/grok-4.7:low"
+      - "github-copilot/gpt-4o-mini"
+      - "kiro/claude-haiku-5.5:low"
+      - "anthropic/claude-haiku-5-5:low"
+      - "minimax-code/MiniMax-M3.1-Flash:low"
+      - "opencode-go/hy4-flash-free:low"
+    task:
+      - "opencode-go/gpt-6-luna:medium"
+      - "xai-oauth/grok-4.7:medium"
+      - "github-copilot/gpt-5.4-nano:medium"
+      - "kiro/claude-sonnet-5.5:medium"
+      - "anthropic/claude-sonnet-5-5:medium"
+      - "minimax-code/MiniMax-M3.1-Flash:medium"
+      - "opencode-go/hy4-flash-free:medium"
+    advisor:
+      - "opencode-go/gpt-6-luna:high"
+      - "xai-oauth/grok-4.7:high"
+      - "github-copilot/gpt-5.4-nano:high"
+      - "kiro/claude-sonnet-5.5:high"
+      - "anthropic/claude-sonnet-5-5:high"
+      - "minimax-code/MiniMax-M3.1-Flash:high"
+      - "opencode-go/hy4-flash-free:high"
+    memory:
+      - "opencode-go/gpt-6-luna:low"
+      - "xai-oauth/grok-4.7:low"
+      - "github-copilot/gpt-4o-mini"
+      - "kiro/claude-haiku-5.5:low"
+      - "anthropic/claude-haiku-5-5:low"
+      - "minimax-code/MiniMax-M3.1-Flash:low"
+      - "opencode-go/hy4-flash-free:low"
     judge:
-      - "kiro/gpt-5.6-terra:medium"
-      - "openai-codex/gpt-6.1-terra:medium"
-      - "minimax-code/MiniMax-M3:medium"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-pro:medium"
+      - "cloudflare-workers-ai/@cf/cloudflare/clef-flash"
     image: []
     web:
       - "web/parallel"
@@ -104,33 +134,28 @@ retry:
       - "web/firecrawl"
 compaction:
   modelThresholds:
-    "antigravity-cli/claude-opus-5-5": "f120000"
     "kiro/claude-opus-4.6": "f120000"
     "kiro/claude-opus-5.5": "f120000"
     "anthropic/claude-opus-5-5": "f120000"
-    "antigravity-cli/claude-sonnet-5-5": "f150000"
-    "antigravity-cli/gemini-4-hydrogen": "f150000"
-    "antigravity-cli/gemini-3.8-flash": "f150000"
     "kiro/claude-sonnet-5.5": "f150000"
     "kiro/gpt-5.6-terra": "f150000"
     "anthropic/claude-sonnet-5-5": "f150000"
     "openai-codex/gpt-6.1-terra": "f150000"
     "minimax-code/MiniMax-M3": "f150000"
-    "minimax-code/MiniMax-M3.1-Flash-Preview": "f150000"
+    "minimax-code/MiniMax-M3.1-Flash": "f150000"
     "xiaomi-token-plan-sgp/mimo-v2.6-pro": "f150000"
     "xiaomi-token-plan-sgp/mimo-v2.6-flash": "f150000"
     "xai-oauth/grok-4.7": "f150000"
-    "opencode-zen/deepseek-v4.1-flash": "f150000"
+    "opencode-go/gpt-6-luna": "f150000"
+    "opencode-go/gpt-5.6-luna": "f150000"
+    "opencode-go/claude-haiku-5-5": "f60000"
     "kiro/claude-haiku-5.5": "f60000"
     "anthropic/claude-haiku-5-5": "f60000"
-    "openai-codex/gpt-6-luna": "f150000"
-    "opencode-zen/claude-haiku-5-5": "f60000"
-    "opencode-zen/qwen3.8-max": "f60000"
-    "opencode-zen/big-pickle": "f60000"
-    "opencode-zen/hy4-flash-free": "f60000"
-    "opencode-zen/mimo-v2.6-flash-free": "f60000"
-    "opencode-zen/tidepool-alpha-free": "f60000"
-    "opencode-zen/deepseek-v4.1-flash-free": "f60000"
+    "openai-codex/gpt-6-luna": "f120000"
+    "github-copilot/gpt-4o": "f60000"
+    "github-copilot/gpt-4o-mini": "f60000"
+    "github-copilot/gpt-5.4-nano": "f150000"
+    "opencode-go/hy4-flash-free": "f60000"
   idleEnabled: true
   idleThresholdTokens: 400000
   experimentalContextManagement: true
@@ -155,7 +180,6 @@ symbolPreset: nerd
 github:
   enabled: true
 disabledProviders:
-  - opencode-go
   - commandcode
   - alibaba-token-plan
   - gitlab-duo
@@ -163,6 +187,7 @@ disabledProviders:
   - llama.cpp
   - minimax
   - opencode
+  - opencode-zen
   - zai
 tools:
   # MCP e tools raras como tools nativas (não comandos bash): chamadas naturais.
@@ -211,7 +236,7 @@ mnemopi:
   llmMode: smol
   autoRecall: true
   autoRetain: true
-  retainEveryNTurns: 4
+  retainEveryNTurns: 8
   injectionTokenLimit: 1500
   recallLimit: 6
   recallContextTurns: 5
