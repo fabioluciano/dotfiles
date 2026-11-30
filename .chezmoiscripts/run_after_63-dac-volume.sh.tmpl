@@ -1,0 +1,21 @@
+{{- if and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "arch") -}}
+#!/usr/bin/env bash
+# Mantém o volume de hardware do Topping DX3 Pro+ em 0 dB (100%).
+# O controle ALSA 'DX3 Pro+' não é sincronizado pelo PipeWire e pode ficar
+# atenuado (~-35 dB) sem aparecer no pavucontrol; o volume fica a cargo do
+# sistema e do knob do DAC. A regra udev roda a cada conexão do DAC.
+set -euo pipefail
+
+rule=$(mktemp)
+trap 'rm -f "$rule"' EXIT
+cat >"$rule" <<'EOF'
+# Topping DX3 Pro+ (152a:8750): mixer de hardware em 0 dB ao conectar.
+ACTION=="add", SUBSYSTEM=="sound", KERNEL=="controlC*", ATTRS{idVendor}=="152a", ATTRS{idProduct}=="8750", RUN+="/usr/bin/amixer -q -c %n sset 'DX3 Pro+' 100%"
+EOF
+
+target=/etc/udev/rules.d/90-topping-dx3-volume.rules
+if ! cmp -s "$rule" "$target"; then
+    sudo install -D -o root -g root -m 0644 "$rule" "$target"
+    sudo udevadm control --reload-rules
+fi
+{{- end -}}

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Picom
+Comment=X11 compositor
+# Absolute path: the systemd xdg-autostart generator resolves Exec against the
+# systemd --user manager PATH (/usr/local/bin:/usr/bin), which has no ~/.local/bin.
+Exec={{ .chezmoi.homeDir }}/.local/bin/picom-start
+OnlyShowIn=XFCE;
+Terminal=false
+StartupNotify=false
+X-GNOME-Autostart-enabled=true

@@ -18,6 +18,7 @@
 .config/Maka/workspaces/default/credentials.json
 .config/Maka/workspaces/default/mcp.json
 .config/Maka/workspaces/default/settings.json
+.config/autostart/Picom.desktop
 .config/crush/.active_provider
 .config/crush/crush.json
 .config/mcp/mcp.json
@@ -59,6 +60,5 @@ Library/Application Support/Maka/workspaces/default/mcp.json
 Library/Application Support/Maka/workspaces/default/settings.json
 reasonix.toml
 .config/compiz-1
-.config/cortexkit
 .omp/agent/extensions/codegraph-status.ts
 .config/espanso

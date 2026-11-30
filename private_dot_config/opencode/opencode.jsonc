@@ -1,11 +1,40 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5-5",
-  "agents": {
-    "plan": {
-      "model": "anthropic/claude-sonnet-5-5"
+  // Deny rules are not overridable at runtime; the `ask` rules above them are
+  // what allow an authorized push or commit. Last matching rule wins.
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "git commit *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "$HOME/.config/zsh/tokens.zsh",
+      "effect": "deny"
     }
-  },
+  ],
+  // Timeout defaults are already 30s startup / 30s catalog / 12h execution;
+  // only serena needs more. `pool` shares one connection across open
+  // directories, and a local server needs a fixed `cwd` to be shareable —
+  // so serena (--project-from-cwd) and codebase-memory (per-directory
+  // coverage) stay unpooled.
   "mcp": {
     "servers": {
       "context7": {
@@ -13,38 +42,29 @@
         "command": [
           "context7-mcp"
         ],
-        "timeout": {
-          "startup": 8000,
-          "catalog": 8000
-        }
+        "cwd": "~",
+        "pool": true
       },
       "sequential-thinking": {
         "type": "local",
         "command": [
           "mcp-server-sequential-thinking"
         ],
-        "timeout": {
-          "startup": 10000,
-          "catalog": 10000
-        }
+        "cwd": "~",
+        "pool": true
       },
       "gh_grep": {
         "type": "remote",
         "url": "https://mcp.grep.app",
-        "timeout": {
-          "startup": 8000,
-          "catalog": 8000
-        }
+        "pool": true
       },
       "playwright": {
         "type": "local",
         "command": [
           "playwright-mcp"
         ],
-        "timeout": {
-          "startup": 15000,
-          "catalog": 15000
-        }
+        "cwd": "~",
+        "pool": true
       },
       "github": {
         "type": "local",
@@ -52,16 +72,12 @@
           "github-mcp-server",
           "stdio"
         ],
-        "timeout": {
-          "startup": 15000,
-          "catalog": 15000
-        }
+        "cwd": "~",
+        "pool": true
       },
       "codebase-memory": {
         "type": "local",
         "command": [
-          "npx",
-          "-y",
           "codebase-memory-mcp"
         ]
       }
@@ -78,10 +94,23 @@
         ".markdown"
       ]
     },
+    // There is no root-marker condition in the LSP schema, so scope is the
+    // only way to keep a server out of projects it has nothing to do with:
+    // helm-ls on chart entrypoints, generic YAML on yaml-language-server.
     "helm-ls": {
       "command": [
         "helm_ls",
         "serve"
+      ],
+      "extensions": [
+        "Chart.yaml",
+        "values.yaml"
+      ]
+    },
+    "yaml-language-server": {
+      "command": [
+        "yaml-language-server",
+        "--stdio"
       ],
       "extensions": [
         ".yaml",
@@ -95,24 +124,7 @@
       ],
       "extensions": [
         ".html",
-        ".css",
-        ".js",
-        ".jsx",
-        ".ts",
-        ".tsx",
-        ".vue",
-        ".svelte"
-      ]
-    },
-    "angular-language-server": {
-      "command": [
-        "omp-ngserver",
-        "--stdio"
-      ],
-      "extensions": [
-        ".ts",
-        ".tsx",
-        ".html"
+        ".css"
       ]
     },
     // basedpyright no lugar do built-in "pyright" (o shim pyright do basedpyright duplicaria diagnósticos).
@@ -245,7 +257,8 @@
   "compaction": {
     "auto": false
   },
-  "provider": {
+  "warming": true,
+  "providers": {
     // Detected anthropic authentication; opencode-quota added this global provider declaration.
     "anthropic": {},
     // Detected openai authentication; opencode-quota added this global provider declaration.

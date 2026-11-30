@@ -1,0 +1,51 @@
+{
+  "output": {
+    "blocklist": [],
+    "crossfeed#0": {
+      "bypass": false,
+      "fcut": 700,
+      "feed": 4.5,
+      "input-gain": 0.0,
+      "output-gain": 0.0
+    },
+    "loudness#0": {
+      "bypass": true,
+      "clipping": false,
+      "clipping-range": 6.0,
+      "compensate": false,
+      "fft": "4096",
+      "iir-approximation": "Normal",
+      "input-gain": 0.0,
+      "mode": "IIR",
+      "output-gain": 0.0,
+      "std": "ISO226-2023",
+      "volume": -20.0
+    },
+    "limiter#0": {
+      "alr": false,
+      "alr-attack": 5.0,
+      "alr-knee": 0.0,
+      "alr-knee-smooth": -5.0,
+      "alr-release": 50.0,
+      "attack": 5.0,
+      "bypass": false,
+      "dithering": "None",
+      "gain-boost": false,
+      "input-gain": 0.0,
+      "lookahead": 5.0,
+      "mode": "Herm Thin",
+      "output-gain": 0.0,
+      "oversampling": "Full x2/24 bit",
+      "release": 5.0,
+      "sidechain-preamp": 0.0,
+      "sidechain-type": "Internal",
+      "stereo-link": 100.0,
+      "threshold": -1.0
+    },
+    "plugins_order": [
+      "crossfeed#0",
+      "loudness#0",
+      "limiter#0"
+    ]
+  }
+}

@@ -2,6 +2,13 @@
 # ~/.xprofile — ambiente da sessão X11 (gerenciado pelo chezmoi)
 # Espelhado em ~/.config/environment.d/90-nvidia.conf para serviços
 # systemd --user (ex.: apps lançados pelo Vicinae).
+
+# O LightDM executa `zsh --login` NÃO interativo (ver /etc/lightdm/Xsession),
+# então a sessão X11 herda só o ~/.zshenv — o ~/.zshrc não é lido e o
+# ~/.local/bin fica fora do PATH. Sem esta linha, autostarts que chamam
+# ferramentas locais (picom-start) falham com "No such file or directory".
+export PATH="$HOME/.local/bin:$PATH"
+
 export LIBVA_DRIVER_NAME=nvidia
 export MOZ_DISABLE_RDD_SANDBOX=1
 

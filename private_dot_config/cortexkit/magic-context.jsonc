@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cortexkit/magic-context/master/assets/magic-context.schema.json",
+  // Historian e dreamer no mesmo provider com cota viva. O padrao do plugin
+  // aponta para modelos Antigravity que hoje falham: 403 "service disabled"
+  // no Gemini e quota protection (>90%) no Claude. Ver subagent_invocations
+  // na tabela subagent_invocations do context.db.
+  "historian": {
+    "opencode": {
+      "model": "xiaomi-token-plan-sgp/mimo-v2.6-flash",
+      "fallback_models": ["openai/gpt-6-luna", "minimax-coding-plan/MiniMax-M3.1-Flash"]
+    }
+  },
+  "dreamer": {
+    "opencode": {
+      "model": "xiaomi-token-plan-sgp/mimo-v2.6-flash",
+      "fallback_models": ["openai/gpt-6-luna", "minimax-coding-plan/MiniMax-M3.1-Flash"]
+    }
+  }
+}

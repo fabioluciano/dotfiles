@@ -177,12 +177,15 @@ telegram-desktop
 whatsdesk-bin
 
 # DESKTOP APPS — BROWSERS, MEDIA & DESIGN
+easyeffects
 firefox
 flac
 gimp
 google-chrome
 inkscape
 libopenraw
+libbs2b
+lsp-plugins-lv2
 mjpegtools
 mpv
 obs-studio
@@ -251,6 +254,7 @@ ttf-liberation
 ttf-nerd-fonts-symbols
 
 # BREWFILE ALTERNATIVES — AUR
+btd700ctl-git
 bruno-bin
 caffeine-ng
 devtoys-bin

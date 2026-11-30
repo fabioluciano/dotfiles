@@ -1,5 +1,3 @@
-{{- /* Configuração direta do OMP. Edite modelRoles abaixo para mudar os modelos.
-     Preserva a versão do setup escrita pelo binário. */ -}}
 {{- $setupVersion := output "sh" "-c" "awk '/^setupVersion:/ {print $2; exit}' \"$HOME/.omp/agent/config.yml\" 2>/dev/null || true" | trim | default "2" -}}
 {{- if not (regexMatch "^[0-9]+$" $setupVersion) -}}{{- $setupVersion = "2" -}}{{- end -}}
 theme:
