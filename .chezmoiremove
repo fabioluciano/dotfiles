@@ -38,9 +38,6 @@
 .config/opencode/tui-omo.json
 .config/opencode/tui-omos.json
 .config/opencode/tui.json
-.config/opencode2/.active_provider
-.config/opencode2/cli.json
-.config/opencode2/opencode.jsonc
 .config/pi/.active_provider
 .local/bin/change-providers
 .maka/.active_provider

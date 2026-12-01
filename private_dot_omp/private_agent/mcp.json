@@ -16,16 +16,10 @@
       },
       "timeout": 15000
     },
-    "context7": {
-      "command": "context7-mcp",
-      "env": {
-        "CONTEXT7_API_KEY": "!cat ~/.config/context7/api_key"
-      },
+    "gitmcp": {
+      "type": "http",
+      "url": "https://gitmcp.io/docs",
       "timeout": 8000
-    },
-    "sequential-thinking": {
-      "command": "mcp-server-sequential-thinking",
-      "timeout": 10000
     },
     "gh_grep": {
       "type": "http",
@@ -34,6 +28,20 @@
     },
     "github": {
       "command": "github-mcp-server",
+      "args": [
+        "stdio"
+      ],
+      "timeout": 15000
+    },
+    "git": {
+      "command": "git-mcp-server",
+      "args": [
+        "stdio"
+      ],
+      "timeout": 15000
+    },
+    "playwright": {
+      "command": "playwright-mcp-server",
       "args": [
         "stdio"
       ],

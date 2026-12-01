@@ -1,13 +1,5 @@
 {
   "mcpServers": {
-    "context7": {
-      "command": "context7-mcp",
-      "timeout": 8
-    },
-    "sequential-thinking": {
-      "command": "mcp-server-sequential-thinking",
-      "timeout": 10
-    },
     "git": {
       "command": "mcp-server-git",
       "timeout": 10

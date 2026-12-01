@@ -7,20 +7,16 @@ Use `question` when facing a user decision: trade-offs, approach choices, confli
 ## Tasks (MANDATORY)
 
 - Resolve the canonical root with `git rev-parse --show-toplevel`; operate only against that explicit root. If it is not a Git worktree, is `/` or exactly `$HOME`, or is ambiguous/unsafe, stop and ask—never initialize it.
-- Confirm `bd` is available; otherwise stop and report it, with no backlog fallback. If `<root>/.beads/` is absent, run `(cd "$root" && bd init --stealth --skip-agents --skip-hooks --non-interactive --init-if-missing)`. Never run `bd setup` or allow automatic AGENTS/hooks changes.
-- Run `bd -C "$root" prime` once per project used in a session; never repeat after compaction. Use `bd -C "$root" ready --json` thereafter. Beads is the sole persistent backlog: no `task_create`, `task_update`, `todowrite`, TODO/plan files, or parallel backlogs.
-- Use `--json` for programmatic Beads commands. Create discovered work with `--deps discovered-from:<parent-id>`; for substantial issues, include `--acceptance`/`--design` and run `--validate`.
-- Claims, updates, and closes require an explicit ID: `bd -C "$root" update <id> --claim --json`, `bd -C "$root" update <id> --status <status> --json`, `bd -C "$root" close <id> --reason "Done" --json`. The `task` subagent tool is only for ephemeral execution and must not duplicate backlog state.
-- Before handoff, create linked issues for remaining work, close completed issues, and report status. Never commit, push, or sync Git/Dolt state unless explicitly requested; `.beads/issues.jsonl` is an export, not the sync protocol.
+- Never commit or push unless explicitly requested.
 
 ## Built-in Tools (MANDATORY)
 
 - **Skills:** load with `skill` before specialized work. Not optional when a skill matches the task domain.
-- **webfetch/websearch:** fallback only — prefer `context7` for library docs; for large local files use native `read` with `offset`/`limit` to slice the range you need.
+- **webfetch/websearch:** use official docs for general libraries; GitMCP covers public GitHub repositories. For large local files, use native `read` with `offset`/`limit` to slice the range you need.
 
 ## Do not hallucinate!
 
-**Do not hallucinate!** Never invent APIs, functions, file paths, or commands without verification. Look up via MCP tools (`context7`) or say "I don't know." Ground every claim in evidence — agents that hallucinate waste time and erode trust.
+**Do not hallucinate!** Never invent APIs, functions, file paths, or commands without verification. Use available repository tools or official docs; GitMCP covers public GitHub repositories. If not verified, say "I don't know."
 ## MCP-FIRST (mandatory, no exceptions for delegated work)
 
 Use the specialized MCP **before** generic tools (`read`, `grep`, `glob`, `shell`). Applies universally — every agent, subagent, and delegated child. Delegation is not an escape hatch: delegated prompts must explicitly restate this policy.
@@ -29,20 +25,19 @@ Findings from generic tools without the matching call in the table below = auxil
 
 | Domain | Required tool |
 |--------|-------------|
-| External docs / libraries | `context7` (`resolve-library-id` → `query-docs`) |
+| External docs / libraries | GitMCP for public GitHub repositories; official docs via `webfetch`/`websearch` for other libraries |
 | GitHub / public code examples | `github` (ops) / `gh_grep` (public examples) |
 | Browser / UI / E2E / screenshots | `playwright` — never replace with curl |
 | Large output / logs / reusable docs | native `shell` + `read` (`offset`/`limit` slices a big file) — no MCP |
 | LSP / diagnostics / rename symbols | native `lsp` when the toolbox lists it |
 | Prior sessions / recall | `ctx_search` — searches past sessions and archived messages |
 | Media / PDFs / diagrams | native `read` — reads images and PDFs directly |
-| Multi-step analysis / revisable planning | `sequential-thinking` |
 | Repository status, history, diffs and branches | native `shell` (`git status`/`git diff`/`git log`) — not an MCP |
 | Orchestration / delegation / tasks | `skill`, `subagent`, `task_*` |
 | Generic web (last resort) | `webfetch` / `websearch` |
 
 **Examples:**
-- "How does Zod v4 define transforms?" → `context7_resolve-library-id` → `context7_query-docs`
+- "How does code in a public GitHub repository work?" → GitMCP tools for that repository.
 - "Summarize 10k-line log" → `shell` to locate the range, then `read` with `offset`/`limit`
 - "Verify page visually" → `playwright_browser_navigate` → `playwright_browser_snapshot`
 

@@ -14,17 +14,9 @@
         "mcp"
       ]
     },
-    "context7": {
-      "type": "local",
-      "command": [
-        "context7-mcp"
-      ]
-    },
-    "sequential-thinking": {
-      "type": "local",
-      "command": [
-        "mcp-server-sequential-thinking"
-      ]
+    "gitmcp": {
+      "type": "remote",
+      "url": "https://gitmcp.io/idosal/git-mcp"
     },
     "git": {
       "type": "local",

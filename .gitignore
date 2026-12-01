@@ -4,6 +4,7 @@
 .opencode/
 .codewhale/
 .commandcode/
+.serena/
 node_modules
 .slim/deepwork/
 .cortexkit

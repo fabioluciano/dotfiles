@@ -110,7 +110,6 @@ zed
 
 # BUILD, LANGUAGE & PROJECT TOOLING
 act
-beads
 cmake
 devtools
 git-cliff
