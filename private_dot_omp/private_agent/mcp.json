@@ -17,12 +17,20 @@
     "gitmcp": {
       "type": "http",
       "url": "https://gitmcp.io/docs",
-      "timeout": 8000
+      "timeout": 15000
     },
     "gh_grep": {
       "type": "http",
       "url": "https://mcp.grep.app",
       "timeout": 8000
+    },
+    "git": {
+      "command": "mcp-server-git",
+      "args": [
+        "--repository",
+        "."
+      ],
+      "timeout": 60000
     },
     "github": {
       "command": "github-mcp-server",
@@ -31,13 +39,9 @@
       ],
       "timeout": 15000
     },
-    "git": {
-      "command": "mcp-server-git",
-      "timeout": 15000
-    },
     "playwright": {
       "command": "playwright-mcp",
-      "timeout": 15000
+      "timeout": 30000
     }
   }
 }

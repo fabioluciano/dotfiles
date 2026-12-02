@@ -67,7 +67,7 @@ ghostty
 
 # DESKTOP — WINDOW MANAGEMENT & LAUNCHER
 cortile
-plank
+plank-reloaded
 picom
 tdrop
 vicinae-bin
@@ -267,6 +267,7 @@ nerd-dictation-git
 ngrok
 rexi
 rssguard-git
+rtk-bin
 rustdesk-bin
 screenkey-git
 warpd

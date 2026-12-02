@@ -59,3 +59,5 @@ reasonix.toml
 .config/compiz-1
 .omp/agent/extensions/codegraph-status.ts
 .config/espanso
+.omp/agent/headroom
+.omp/agent/headroom-plugin

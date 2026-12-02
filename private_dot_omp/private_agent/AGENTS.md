@@ -32,9 +32,10 @@ Whenever starting work in a session or addressing a repository-related task:
 - **Strict Schema Adherence (Zero Parameter Hallucination)**: never invoke an MCP tool with guessed names or parameters. The session's tool inventory is the only source of truth for names and schemas; a tool that is not listed there does not exist: skip it and do not probe it through another path.
 - **Which server for what** (use whichever of these is mounted):
   - `codegraph`: in a project with a `.codegraph/` index, call `mcp__codegraph_explore` first to locate and understand code (how X works, where X is, impact of a change, call paths) instead of exploratory `grep`/`read`. Before editing, `read` the exact line range it pointed to: `edit` needs the `[FILE#TAG]` snapshot only `read` produces. Narrower tools: `mcp__codegraph_node` (one symbol or file), `_search`, `_callers`, `_callees`, `_impact`, `_files`, `_status`. No index (the `omp` wrapper normally runs `codegraph init`) or empty result: fall back to `grep`/`read`/`lsp`.
-  - `GitMCP`: documentation and source for public GitHub repositories; use official web docs for general library and framework documentation.
   - `gh_grep`: real-world public code examples (literal code syntax queries only).
+  - `gitmcp`: up-to-date docs/code of any public GitHub repo (`https://gitmcp.io/docs`; prefer over stale training data for third-party libraries).
   - `github`: GitHub platform operations; creating issues/PRs, commenting, pushing or triggering workflows needs explicit user instruction.
+  - `playwright`: browser automation (navigate, click, fill, screenshot) when a real browser is required; prefer `browser` only if the session exposes it.
 ---
 
 ## Skills

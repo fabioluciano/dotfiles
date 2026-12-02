@@ -10,19 +10,26 @@ computer:
 generate_image:
   enabled: false
 modelRoles:
-  default: openai-codex/gpt-6-luna:medium
-  smol: openai-codex/gpt-6-luna:auto
-  slow: anthropic/claude-opus-5-5:auto
-  vision: openai-codex/gpt-6-luna:medium
-  plan: openai-codex/gpt-6-luna:high
-  designer: openai-codex/gpt-6-luna:medium
-  commit: openai-codex/gpt-6-luna:low
-  tiny: openai-codex/gpt-6-luna:low
-  task: openai-codex/gpt-6-luna:medium
-  advisor: openai-codex/gpt-6-luna:medium
-  memory: openai-codex/gpt-6-luna:low
+  default: proxy/gemini-4-neon-medium
+  smol: proxy/gemini-3-flash
+  slow: proxy/gemini-4-neon-high
+  vision: proxy/gemini-4-neon-medium
+  plan: proxy/claude-opus-5-5-high
+  designer: proxy/claude-sonnet-5-5-medium
+  commit: proxy/gemini-3-flash
+  tiny: proxy/gemini-3.5-flash-lite
+  task: proxy/gpt-6-luna:medium
+  advisor: proxy/mimo-v2.6-pro
+  memory: proxy/gemini-3.5-flash-lite
   judge: cloudflare-workers-ai/@cf/cloudflare/clef
   web: web/parallel
+# Antigravity (CPA) rejects omp's full default prompt with bare 429 RESOURCE_EXHAUSTED; use a lean template there.
+systemPromptTemplates:
+  "proxy/gemini-": ~/.omp/agent/prompts/antigravity.md
+  "proxy/claude-opus-5-5-": ~/.omp/agent/prompts/antigravity.md
+  "proxy/claude-sonnet-5-5-": ~/.omp/agent/prompts/antigravity.md
+  "proxy/claude-opus-4-6-": ~/.omp/agent/prompts/antigravity.md
+  "proxy/claude-sonnet-4-6-": ~/.omp/agent/prompts/antigravity.md
 advisor:
   enabled: true
   reviewMode: agent-end
@@ -36,76 +43,75 @@ retry:
   rateLimitWalksChain: true
   fallbackChains:
     default:
-      - "opencode-go/gpt-6-luna:auto"
-      - "xai-oauth/grok-4.7:auto"
-      - "anthropic/claude-opus-5-5:auto"
-      - "github-copilot/mai-code-2-flash"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/claude-sonnet-5-5-medium"
+      - "proxy/gpt-6-luna:medium"
+      - "proxy/claude-opus-5-5-medium"
+      - "proxy/claude-sonnet-5-5"
+      - "proxy/mimo-v2.6-pro"
     smol:
-      - "opencode-go/gpt-6-luna:low"
-      - "xai-oauth/grok-4.7:low"
-      - "anthropic/claude-haiku-5-5:low"
-      - "github-copilot/mai-code-1.1-flash"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
+      - "proxy/gemini-3.5-flash-lite"
+      - "proxy/gpt-6-luna:low"
+      - "proxy/claude-haiku-5-5"
+      - "proxy/mimo-v2.6-flash"
+      - "proxy/deepseek-v4.1-flash"
     slow:
-      - "opencode-go/gpt-6-luna:high"
-      - "xai-oauth/grok-4.7:high"
-      - "anthropic/claude-sonnet-5-5:high"
-      - "github-copilot/mai-code-2-flash:high"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:high"
+      - "proxy/claude-opus-5-5-high"
+      - "proxy/gpt-6-luna:high"
+      - "proxy/gemini-4-hydrogen-high"
+      - "proxy/claude-sonnet-5-5-high"
+      - "proxy/gpt-6.1-terra:high"
+      - "proxy/claude-opus-5-5"
     vision:
-      - "opencode-go/gpt-6-luna:medium"
-      - "xai-oauth/grok-4.7:medium"
-      - "anthropic/claude-haiku-5-5:medium"
-      - "github-copilot/mai-code-2-flash:medium"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
+      - "proxy/gemini-3-flash"
+      - "proxy/claude-sonnet-5-5-medium"
+      - "proxy/gpt-6-luna:medium"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/claude-opus-5-5-medium"
     plan:
-      - "opencode-go/gpt-6-luna:high"
-      - "xai-oauth/grok-4.7:high"
-      - "anthropic/claude-sonnet-5-5:high"
-      - "github-copilot/mai-code-2-flash:high"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:high"
+      - "proxy/gemini-4-neon-high"
+      - "proxy/gpt-6-luna:high"
+      - "proxy/claude-sonnet-5-5-high"
+      - "proxy/gemini-4-hydrogen-high"
+      - "proxy/gpt-6.1-terra:high"
+      - "proxy/claude-opus-5-5"
     designer:
-      - "opencode-go/gpt-6-luna:medium"
-      - "xai-oauth/grok-4.7:medium"
-      - "anthropic/claude-haiku-5-5:medium"
-      - "github-copilot/mai-code-2-flash:medium"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
+      - "proxy/gemini-4-neon-medium"
+      - "proxy/claude-opus-5-5-medium"
+      - "proxy/gpt-6-luna:medium"
+      - "proxy/claude-sonnet-5-5"
+      - "proxy/mimo-v2.6-pro"
     commit:
-      - "opencode-go/gpt-6-luna:low"
-      - "xai-oauth/grok-4.7:low"
-      - "anthropic/claude-haiku-5-5:low"
-      - "github-copilot/mai-code-1.1-flash"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
+      - "proxy/gemini-3.5-flash-lite"
+      - "proxy/mimo-v2.6-flash"
+      - "proxy/claude-haiku-5-5"
+      - "proxy/gpt-6-luna:low"
+      - "proxy/deepseek-v4.1-flash"
     tiny:
-      - "opencode-go/gpt-6-luna:low"
-      - "xai-oauth/grok-4.7:low"
-      - "anthropic/claude-haiku-5-5:low"
-      - "github-copilot/mai-code-1.1-flash"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
+      - "proxy/gemini-3-flash"
+      - "proxy/mimo-v2.6-flash"
+      - "proxy/claude-haiku-5-5"
+      - "proxy/gpt-6-luna:low"
+      - "proxy/deepseek-v4.1-flash"
     task:
-      - "opencode-go/gpt-6-luna:medium"
-      - "xai-oauth/grok-4.7:medium"
-      - "anthropic/claude-sonnet-5-5:medium"
-      - "github-copilot/mai-code-2-flash:medium"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
+      - "proxy/gemini-4-neon-medium"
+      - "proxy/claude-sonnet-5-5-medium"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/claude-sonnet-5-5"
+      - "proxy/mimo-v2.6-pro"
     advisor:
-      - "opencode-go/gpt-6-luna:high"
-      - "xai-oauth/grok-4.7:high"
-      - "anthropic/claude-sonnet-5-5:high"
-      - "github-copilot/mai-code-2-flash:high"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:high"
+      - "proxy/claude-sonnet-5-5-medium"
+      - "proxy/gpt-6.1-terra:medium"
+      - "proxy/gemini-4-neon-medium"
+      - "proxy/claude-sonnet-5-5"
     memory:
-      - "opencode-go/gpt-6-luna:low"
-      - "xai-oauth/grok-4.7:low"
-      - "anthropic/claude-haiku-5-5:low"
-      - "github-copilot/mai-code-1.1-flash"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
+      - "proxy/gemini-3-flash"
+      - "proxy/mimo-v2.6-flash"
+      - "proxy/claude-haiku-5-5"
+      - "proxy/gpt-6-luna:low"
+      - "proxy/deepseek-v4.1-flash"
     judge:
       - "cloudflare-workers-ai/@cf/cloudflare/clef-flash"
-      - "opencode-go/jev-1.14"
-      - "opencode-go/jev-1.13-free"
-      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
     image: []
     web:
       - "web/parallel"
@@ -113,19 +119,24 @@ retry:
       - "web/firecrawl"
 compaction:
   modelThresholds:
-    "anthropic/claude-opus-5-5": "f250000"
-    "anthropic/claude-sonnet-5-5": "f150000"
-    "openai-codex/gpt-6.1-terra": "f150000"
-    "xiaomi-token-plan-sgp/mimo-v2.6-pro": "f150000"
-    "xiaomi-token-plan-sgp/mimo-v2.6-flash": "f150000"
-    "xai-oauth/grok-4.7": "f150000"
-    "opencode-go/gpt-6-luna": "f150000"
-    "opencode-go/gpt-5.6-luna": "f150000"
-    "opencode-go/claude-haiku-5-5": "f60000"
-    "anthropic/claude-haiku-5-5": "f60000"
-    "openai-codex/gpt-6-luna": "f180000"
-    "github-copilot/mai-code-1.1-flash": "f120000"
-    "github-copilot/mai-code-2-flash": "f150000"
+    "proxy/gemini-4-neon-medium": "f150000"
+    "proxy/gemini-4-neon-high": "f150000"
+    "proxy/gemini-4-hydrogen-medium": "f150000"
+    "proxy/gemini-4-hydrogen-high": "f150000"
+    "proxy/gemini-3-flash": "f60000"
+    "proxy/gemini-3.5-flash-lite": "f60000"
+    "proxy/claude-opus-5-5-high": "f120000"
+    "proxy/claude-opus-5-5-medium": "f120000"
+    "proxy/claude-opus-5-5": "f120000"
+    "proxy/claude-sonnet-5-5-high": "f150000"
+    "proxy/claude-sonnet-5-5-medium": "f150000"
+    "proxy/claude-sonnet-5-5": "f150000"
+    "proxy/claude-haiku-5-5": "f60000"
+    "proxy/gpt-6-luna": "f120000"
+    "proxy/gpt-6.1-terra": "f150000"
+    "proxy/mimo-v2.6-pro": "f150000"
+    "proxy/mimo-v2.6-flash": "f60000"
+    "proxy/deepseek-v4.1-flash": "f60000"
   idleEnabled: true
   idleThresholdTokens: 400000
   experimentalContextManagement: true
@@ -150,11 +161,20 @@ symbolPreset: nerd
 github:
   enabled: true
 disabledProviders:
+  - anthropic
   - commandcode
   - alibaba-token-plan
   - gitlab-duo
   - gitlab-duo-agent
   - llama.cpp
+  - minimax
+  - minimax-code
+  - openai-codex
+  - opencode
+  - opencode-go
+  - opencode-zen
+  - xiaomi
+  - xiaomi-token-plan-sgp
   - zai
 tools:
   # MCP e tools raras como tools nativas (não comandos bash): chamadas naturais.

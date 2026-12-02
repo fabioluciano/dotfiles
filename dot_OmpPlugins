@@ -13,9 +13,5 @@ github:obra/superpowers
 
 # Ponytail
 ponytail@ponytail
-# Caveman
-pi-caveman
-# Headroom
-@casualjim/pi-headroom
-# RTK
-pi-rtk-optimizer
+git:github.com/jonjonrankin/pi-caveman#dfb5969f438748de481e2a73ad467e35a4671fec
+git:github.com/MasuRii/pi-rtk-optimizer#23f58462f54cb180af986d10075b62f4d25fd5dd

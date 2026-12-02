@@ -3,7 +3,7 @@ Description=Headroom context compression proxy
 
 [Service]
 Type=simple
-ExecStart=%h/.local/share/mise/installs/pipx-headroom-ai/latest/bin/headroom proxy --host 127.0.0.1 --port 8787 --mode cache --code-aware --disable-kompress --disable-kompress-fallback --compression-max-workers 4 --no-cache --no-rate-limit --no-subscription-tracking --no-telemetry --no-ccr-response-handling
+ExecStart=%h/.local/share/mise/installs/pipx-headroom-ai/latest/bin/headroom proxy --host 127.0.0.1 --port 8787 --mode cache --code-aware --disable-kompress --disable-kompress-fallback --compression-max-workers 4 --no-cache --no-rate-limit --no-subscription-tracking --no-telemetry --no-ccr-response-handling --anthropic-api-url http://127.0.0.1:8317 --openai-api-url http://127.0.0.1:8317 --gemini-api-url http://127.0.0.1:8317
 Restart=always
 RestartSec=2
 
