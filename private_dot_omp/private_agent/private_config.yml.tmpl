@@ -11,8 +11,8 @@ generate_image:
   enabled: false
 modelRoles:
   default: openai-codex/gpt-6-luna:medium
-  smol: openai-codex/gpt-6-luna:low
-  slow: openai-codex/gpt-6-luna:high
+  smol: openai-codex/gpt-6-luna:auto
+  slow: anthropic/claude-opus-5-5:auto
   vision: openai-codex/gpt-6-luna:medium
   plan: openai-codex/gpt-6-luna:high
   designer: openai-codex/gpt-6-luna:medium
@@ -38,84 +38,74 @@ retry:
     default:
       - "opencode-go/gpt-6-luna:auto"
       - "xai-oauth/grok-4.7:auto"
-      - "kiro/claude-opus-5.5:auto"
       - "anthropic/claude-opus-5-5:auto"
       - "github-copilot/mai-code-2-flash"
-      - "opencode-go/hy4-flash-free:auto"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
     smol:
       - "opencode-go/gpt-6-luna:low"
       - "xai-oauth/grok-4.7:low"
-      - "kiro/claude-haiku-5.5:low"
       - "anthropic/claude-haiku-5-5:low"
       - "github-copilot/mai-code-1.1-flash"
-      - "opencode-go/hy4-flash-free:low"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
     slow:
       - "opencode-go/gpt-6-luna:high"
       - "xai-oauth/grok-4.7:high"
-      - "kiro/claude-sonnet-5.5:high"
       - "anthropic/claude-sonnet-5-5:high"
       - "github-copilot/mai-code-2-flash:high"
-      - "opencode-go/hy4-flash-free:high"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:high"
     vision:
       - "opencode-go/gpt-6-luna:medium"
       - "xai-oauth/grok-4.7:medium"
-      - "kiro/claude-haiku-5.5:medium"
       - "anthropic/claude-haiku-5-5:medium"
       - "github-copilot/mai-code-2-flash:medium"
-      - "opencode-go/hy4-flash-free:medium"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
     plan:
       - "opencode-go/gpt-6-luna:high"
       - "xai-oauth/grok-4.7:high"
-      - "kiro/claude-sonnet-5.5:high"
       - "anthropic/claude-sonnet-5-5:high"
       - "github-copilot/mai-code-2-flash:high"
-      - "opencode-go/hy4-flash-free:high"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:high"
     designer:
       - "opencode-go/gpt-6-luna:medium"
       - "xai-oauth/grok-4.7:medium"
-      - "kiro/claude-opus-5.5:medium"
       - "anthropic/claude-haiku-5-5:medium"
       - "github-copilot/mai-code-2-flash:medium"
-      - "opencode-go/hy4-flash-free:medium"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
     commit:
       - "opencode-go/gpt-6-luna:low"
       - "xai-oauth/grok-4.7:low"
-      - "kiro/claude-haiku-5.5:low"
       - "anthropic/claude-haiku-5-5:low"
       - "github-copilot/mai-code-1.1-flash"
-      - "opencode-go/hy4-flash-free:low"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
     tiny:
       - "opencode-go/gpt-6-luna:low"
       - "xai-oauth/grok-4.7:low"
-      - "kiro/claude-haiku-5.5:low"
       - "anthropic/claude-haiku-5-5:low"
       - "github-copilot/mai-code-1.1-flash"
-      - "opencode-go/hy4-flash-free:low"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
     task:
       - "opencode-go/gpt-6-luna:medium"
       - "xai-oauth/grok-4.7:medium"
-      - "kiro/claude-sonnet-5.5:medium"
       - "anthropic/claude-sonnet-5-5:medium"
       - "github-copilot/mai-code-2-flash:medium"
-      - "opencode-go/hy4-flash-free:medium"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
     advisor:
       - "opencode-go/gpt-6-luna:high"
       - "xai-oauth/grok-4.7:high"
-      - "kiro/claude-sonnet-5.5:high"
       - "anthropic/claude-sonnet-5-5:high"
       - "github-copilot/mai-code-2-flash:high"
-      - "opencode-go/hy4-flash-free:high"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:high"
     memory:
       - "opencode-go/gpt-6-luna:low"
       - "xai-oauth/grok-4.7:low"
-      - "kiro/claude-haiku-5.5:low"
       - "anthropic/claude-haiku-5-5:low"
       - "github-copilot/mai-code-1.1-flash"
-      - "opencode-go/hy4-flash-free:low"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:low"
     judge:
       - "cloudflare-workers-ai/@cf/cloudflare/clef-flash"
       - "opencode-go/jev-1.14"
       - "opencode-go/jev-1.13-free"
+      - "xiaomi-token-plan-sgp/mimo-v2.6-flash:medium"
     image: []
     web:
       - "web/parallel"
@@ -123,11 +113,7 @@ retry:
       - "web/firecrawl"
 compaction:
   modelThresholds:
-    "kiro/claude-opus-4.6": "f120000"
-    "kiro/claude-opus-5.5": "f120000"
-    "anthropic/claude-opus-5-5": "f120000"
-    "kiro/claude-sonnet-5.5": "f150000"
-    "kiro/gpt-5.6-terra": "f150000"
+    "anthropic/claude-opus-5-5": "f250000"
     "anthropic/claude-sonnet-5-5": "f150000"
     "openai-codex/gpt-6.1-terra": "f150000"
     "xiaomi-token-plan-sgp/mimo-v2.6-pro": "f150000"
@@ -136,12 +122,10 @@ compaction:
     "opencode-go/gpt-6-luna": "f150000"
     "opencode-go/gpt-5.6-luna": "f150000"
     "opencode-go/claude-haiku-5-5": "f60000"
-    "kiro/claude-haiku-5.5": "f60000"
     "anthropic/claude-haiku-5-5": "f60000"
-    "openai-codex/gpt-6-luna": "f120000"
+    "openai-codex/gpt-6-luna": "f180000"
     "github-copilot/mai-code-1.1-flash": "f120000"
     "github-copilot/mai-code-2-flash": "f150000"
-    "opencode-go/hy4-flash-free": "f60000"
   idleEnabled: true
   idleThresholdTokens: 400000
   experimentalContextManagement: true

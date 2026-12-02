@@ -1,8 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
-  "disabledServers": [
-    "github"
-  ],
+  "disabledServers": [],
   "mcpServers": {
     "codegraph": {
       "command": "codegraph",
@@ -34,17 +32,11 @@
       "timeout": 15000
     },
     "git": {
-      "command": "git-mcp-server",
-      "args": [
-        "stdio"
-      ],
+      "command": "mcp-server-git",
       "timeout": 15000
     },
     "playwright": {
-      "command": "playwright-mcp-server",
-      "args": [
-        "stdio"
-      ],
+      "command": "playwright-mcp",
       "timeout": 15000
     }
   }
