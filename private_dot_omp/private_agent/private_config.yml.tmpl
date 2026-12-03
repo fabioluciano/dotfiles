@@ -12,18 +12,17 @@ computer:
 generate_image:
   enabled: false
 modelRoles:
-  default: proxy/gemini-4-neon-medium
-  smol: proxy/gemini-3-flash
-  slow: proxy/gemini-4-neon-high
-  vision: proxy/gemini-4-neon-medium
-  plan: proxy/claude-opus-5-5-high
-  designer: proxy/claude-sonnet-5-5-medium
-  commit: proxy/gemini-3-flash
-  tiny: proxy/gemini-3.5-flash-lite
-  task: proxy/gpt-6-luna:medium
-  advisor: proxy/mimo-v2.6-pro
-  memory: proxy/gemini-3.5-flash-lite
+  default: proxy/claude-sonnet-5-5
+  smol: proxy/claude-haiku-5-5
+  slow: proxy/gpt-6.1-terra:medium
+  vision: proxy/claude-sonnet-5-5
+  plan: proxy/gpt-6.1-terra:high
+  designer: proxy/claude-sonnet-5-5
+  commit: proxy/claude-haiku-5-5
+  tiny: proxy/claude-haiku-5-5
   task: proxy/gemini-4-hydrogen-high:high
+  advisor: proxy/claude-opus-5-5
+  memory: proxy/claude-haiku-5-5
   judge: cloudflare-workers-ai/@cf/cloudflare/clef
   web: web/parallel
 # Antigravity (CPA) rejects omp's full default prompt with bare 429 RESOURCE_EXHAUSTED; use a lean template there.
@@ -97,9 +96,6 @@ retry:
       - "proxy/gpt-6-luna:low"
       - "proxy/deepseek-v4.1-flash"
     task:
-      - "proxy/gemini-4-neon-medium"
-      - "proxy/claude-sonnet-5-5-medium"
-      - "proxy/gemini-4-hydrogen-medium"
       - "proxy/gpt-6-luna:xhigh"
       - "proxy/claude-sonnet-5-5"
       - "proxy/mimo-v2.6-pro"
