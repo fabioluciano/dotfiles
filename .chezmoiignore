@@ -58,6 +58,8 @@ Library
 {{- if eq .chezmoi.os "darwin" }}
 # macOS Zed uses ~/Library/Application Support/Zed, not ~/.config/zed
 .config/zed
+# macOS EasyCLIProxyAPI uses ~/Library/Application Support/com.cpa.gui, not ~/.local/share/easycliproxyapi
+.local/share/easycliproxyapi
 {{- end }}
 
 

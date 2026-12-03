@@ -3,6 +3,8 @@
 theme:
   dark: dark-tokyo-night
   light: light-tokyo-night
+ask:
+  timeout: 60
 computer:
   enabled: true
   display: active
@@ -21,6 +23,7 @@ modelRoles:
   task: proxy/gpt-6-luna:medium
   advisor: proxy/mimo-v2.6-pro
   memory: proxy/gemini-3.5-flash-lite
+  task: proxy/gemini-4-hydrogen-high:high
   judge: cloudflare-workers-ai/@cf/cloudflare/clef
   web: web/parallel
 # Antigravity (CPA) rejects omp's full default prompt with bare 429 RESOURCE_EXHAUSTED; use a lean template there.
@@ -97,6 +100,7 @@ retry:
       - "proxy/gemini-4-neon-medium"
       - "proxy/claude-sonnet-5-5-medium"
       - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gpt-6-luna:xhigh"
       - "proxy/claude-sonnet-5-5"
       - "proxy/mimo-v2.6-pro"
     advisor:
