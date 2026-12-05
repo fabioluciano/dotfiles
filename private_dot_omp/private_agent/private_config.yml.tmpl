@@ -12,15 +12,15 @@ computer:
 generate_image:
   enabled: false
 modelRoles:
-  default: proxy/claude-sonnet-5-5
+  default: proxy/muse-spark-1.3
   smol: proxy/claude-haiku-5-5
-  slow: proxy/gpt-6.1-terra:medium
+  slow: proxy/muse-wonder-1.0:auto
   vision: proxy/claude-sonnet-5-5
-  plan: proxy/gpt-6.1-terra:high
+  plan: proxy/muse-wonder-1.0:auto
   designer: proxy/claude-sonnet-5-5
   commit: proxy/claude-haiku-5-5
   tiny: proxy/claude-haiku-5-5
-  task: proxy/gemini-4-hydrogen-high:high
+  task: proxy/muse-spark-1.3:auto
   advisor: proxy/claude-opus-5-5
   memory: proxy/claude-haiku-5-5
   judge: cloudflare-workers-ai/@cf/cloudflare/clef
@@ -265,7 +265,6 @@ autolearn:
   autoContinue: false
 edit:
   mode: hashline
-  streamingAbort: true
   autoRepair:
     enabled: true
 readLineNumbers: true
@@ -286,7 +285,7 @@ display:
   cacheMissMarker: true
   subagentLivePreview: true
 secrets:
-  enabled: true
+  enabled: "on"
 dev:
   autoqaConsent: granted
 codexResets:
