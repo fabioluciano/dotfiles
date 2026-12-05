@@ -6,6 +6,8 @@
 {{- if $bw.mimo_api_key -}}{{- $mimoKey = $bw.mimo_api_key.value -}}{{- end -}}
 {{- $ocKey := "" -}}
 {{- if $bw.opencode_api_key -}}{{- $ocKey = $bw.opencode_api_key.value -}}{{- end -}}
+{{- $zenKey := $ocKey -}}
+{{- if and $bw.opencode_zen_api_key $bw.opencode_zen_api_key.value -}}{{- $zenKey = $bw.opencode_zen_api_key.value -}}{{- end -}}
 {{- /* A chave tem que ser a mesma de management-secret-key no config.toml do app EasyCLIProxyAPI,
         senão a UI recebe 403 e não mostra contas. O config.toml é a fonte; Bitwarden só cobre máquina nova.
         missing-key=zero esconderia a falta; falha alto em vez de zerar a chave. */ -}}
@@ -1511,8 +1513,6 @@ api-keys:
             - "maximum_context_length"
             - "context_length_exceeded"
           action: "stop"
-      excluded-models:
-        - "*-free"
       headers:
         x-opencode-session: "ses_cpa_opencode_go"
       keys:
@@ -1528,3 +1528,32 @@ api-keys:
         - name: "kimi-k3"
         - name: "kimi-k3.1-pro"
       name: "opencode-go"
+    {{- if $zenKey }}
+    - name: "opencode-zen"
+      base-url: "https://opencode.ai/inference/openai/v1"
+      headers:
+        x-opencode-session: "$X-Session-ID"
+      keys:
+        - api-key: {{ $zenKey | quote }}
+      models:
+        - { name: "claude-haiku-5-5", alias: "zen-claude-haiku-5-5", max-context-length: 1000000 }
+        - { name: "claude-opus-5-5", alias: "zen-claude-opus-5-5", max-context-length: 1000000 }
+        - { name: "claude-sonnet-5-5", alias: "zen-claude-sonnet-5-5", max-context-length: 1000000 }
+        - { name: "deepseek-v4-pro", alias: "zen-deepseek-v4-pro", max-context-length: 1000000 }
+        - { name: "deepseek-v4.1-flash", alias: "zen-deepseek-v4.1-flash", max-context-length: 1000000 }
+        - { name: "gemini-4-argon", alias: "zen-gemini-4-argon", max-context-length: 1048576 }
+        - { name: "gemini-4-carbon", alias: "zen-gemini-4-carbon", max-context-length: 1048576 }
+        - { name: "gemini-4-hydrogen", alias: "zen-gemini-4-hydrogen", max-context-length: 1048576 }
+        - { name: "gemini-4-neon", alias: "zen-gemini-4-neon", max-context-length: 1048576 }
+        - { name: "gpt-6-luna", alias: "zen-gpt-6-luna", max-context-length: 1050000 }
+        - { name: "gpt-6-sol", alias: "zen-gpt-6-sol", max-context-length: 1050000 }
+        - { name: "gpt-6.1-sol", alias: "zen-gpt-6.1-sol", max-context-length: 1050000 }
+        - { name: "gpt-6.2-astra", alias: "zen-gpt-6.2-astra", max-context-length: 1050000 }
+        - { name: "gpt-6.2-sol", alias: "zen-gpt-6.2-sol", max-context-length: 1050000 }
+        - { name: "grok-4.7", alias: "zen-grok-4.7", max-context-length: 500000 }
+        - { name: "kimi-k3.1-pro", alias: "zen-kimi-k3.1-pro", max-context-length: 1048576 }
+        - { name: "mistral-large-4", alias: "zen-mistral-large-4", max-context-length: 524288 }
+        - { name: "muse-ember-1.0", alias: "zen-muse-ember-1.0", max-context-length: 1048576 }
+        - { name: "muse-wonder-1.0", alias: "zen-muse-wonder-1.0", max-context-length: 1048576 }
+        - { name: "qwen3.8-max", alias: "zen-qwen3.8-max", max-context-length: 262144 }
+    {{- end }}
