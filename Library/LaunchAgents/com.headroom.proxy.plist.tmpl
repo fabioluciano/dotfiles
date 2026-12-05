@@ -11,8 +11,6 @@
     <string>--port</string><string>8787</string>
     <string>--mode</string><string>cache</string>
     <string>--code-aware</string>
-    <string>--disable-kompress</string>
-    <string>--disable-kompress-fallback</string>
     <string>--compression-max-workers</string><string>4</string>
     <string>--no-cache</string>
     <string>--no-rate-limit</string>
@@ -23,8 +21,10 @@
   </array>
   <key>EnvironmentVariables</key>
   <dict>
-    <key>HEADROOM_TOOL_DESC_MAX_CHARS</key><string>120</string>
-    <key>HEADROOM_TOOL_DESC_STRIP_SEMANTIC</key><string>1</string>
+    <key>HEADROOM_TOOL_DESC_MAX_CHARS</key><string>0</string>
+    <key>HEADROOM_OUTPUT_SHAPER</key><string>1</string>
+    <key>HEADROOM_VERBOSITY_LEVEL</key><string>3</string>
+    <key>HEADROOM_OUTPUT_HOLDOUT</key><string>0.05</string>
   </dict>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>

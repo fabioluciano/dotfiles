@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Recarrega o proxy Headroom (launchd no macOS, systemd de usuário no Linux).
+# plist hash: {{ include "Library/LaunchAgents/com.headroom.proxy.plist.tmpl" | sha256sum }}
+# unit hash: {{ include "private_dot_config/systemd/user/headroom-proxy.service.tmpl" | sha256sum }}
+# mise hash: {{ include "private_dot_config/mise/config.toml.tmpl" | sha256sum }}
+set -euo pipefail
+warn() { printf ':: warning: %s\n' "$*" >&2; }
+headroom_bin="$HOME/.local/share/mise/installs/pipx-headroom-ai/latest/bin/headroom"
+[[ -x "$headroom_bin" ]] || exit 0
+
+{{ if eq .chezmoi.os "darwin" -}}
+plist="$HOME/Library/LaunchAgents/com.headroom.proxy.plist"
+[[ -f "$plist" ]] || exit 0
+domain="gui/$(id -u)"
+launchctl bootout "$domain/com.headroom.proxy" >/dev/null 2>&1 || true
+# bootout é assíncrono: espera o serviço sumir antes de recarregar
+for _ in $(seq 1 20); do
+    launchctl print "$domain/com.headroom.proxy" >/dev/null 2>&1 || break
+    sleep 1
+done
+loaded=0
+for _ in 1 2 3 4 5; do
+    if launchctl bootstrap "$domain" "$plist" 2>/dev/null; then loaded=1; break; fi
+    sleep 2
+done
+if (( ! loaded )); then warn "não foi possível carregar com.headroom.proxy"; exit 0; fi
+for _ in $(seq 1 30); do
+    curl -sf -m 2 http://127.0.0.1:8787/health >/dev/null && exit 0
+    sleep 2
+done
+warn "headroom não respondeu em 127.0.0.1:8787/health"
+{{- else if eq .chezmoi.os "linux" -}}
+command -v systemctl >/dev/null 2>&1 || exit 0
+[[ -n "${XDG_RUNTIME_DIR:-}" ]] || exit 0
+systemctl --user daemon-reload || warn "não foi possível recarregar unidades de usuário"
+if systemctl --user cat headroom-proxy.service >/dev/null 2>&1; then
+    systemctl --user enable headroom-proxy.service || warn "não foi possível habilitar headroom-proxy.service"
+    systemctl --user restart headroom-proxy.service || warn "não foi possível reiniciar headroom-proxy.service"
+fi
+{{- end }}
