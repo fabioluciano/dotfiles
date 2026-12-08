@@ -8,6 +8,8 @@
 {{- if $bw.opencode_api_key -}}{{- $ocKey = $bw.opencode_api_key.value -}}{{- end -}}
 {{- $zenKey := $ocKey -}}
 {{- if and $bw.opencode_zen_api_key $bw.opencode_zen_api_key.value -}}{{- $zenKey = $bw.opencode_zen_api_key.value -}}{{- end -}}
+{{- $ghToken := "" -}}
+{{- if $bw.github_token -}}{{- $ghToken = $bw.github_token.value -}}{{- end -}}
 {{- /* A chave tem que ser a mesma de management-secret-key no config.toml do app EasyCLIProxyAPI,
         senão a UI recebe 403 e não mostra contas. O config.toml é a fonte; Bitwarden só cobre máquina nova.
         missing-key=zero esconderia a falta; falha alto em vez de zerar a chave. */ -}}
@@ -66,7 +68,7 @@ server:
   # Global token for GitHub requests (for example, release and asset downloads).
   # A non-empty config token takes precedence over the GITHUB_TOKEN environment variable.
   # Leave empty to use GITHUB_TOKEN, or unauthenticated requests if neither is set.
-  github-token: ""
+  github-token: '{{ $ghToken }}'
   # IP addresses or CIDRs of proxies allowed to supply forwarded client IP headers.
   # An empty list (the default) does not trust forwarded headers. Restart after changing this setting.
   trusted-proxies: []
@@ -1518,15 +1520,41 @@ api-keys:
       keys:
         - api-key: "{{ $ocKey }}"
       models:
+        - name: "beam-contributor"
+        - name: "claude-haiku-5-5"
+        - name: "deepseek-v4-pro"
         - name: "deepseek-v4.1-flash"
-        - name: "mimo-v2.6-pro"
-        - name: "mimo-v2.6-flash"
-        - name: "minimax-m3"
-        - name: "minimax-m3.1-flash"
+        - name: "gemini-4-argon"
+        - name: "gemini-decision-1"
         - name: "glm-5.3"
         - name: "glm-5.3-flash"
+        - name: "glm-5.4"
+        - name: "gpt-5.6-luna"
+        - name: "gpt-6-luna"
+        - name: "gpt-6-luna-decision"
+        - name: "grok-4.7"
+        - name: "hy3"
+        - name: "hy4"
+        - name: "hy4-flash"
+        - name: "hy4-preview"
+        - name: "iceman-contributor-free"
+        - name: "jev-1.14"
         - name: "kimi-k3"
         - name: "kimi-k3.1-pro"
+        - name: "longcat-2.5"
+        - name: "mimo-v2.6-flash"
+        - name: "mimo-v2.6-pro"
+        - name: "minimax-m3"
+        - name: "minimax-m3.1-flash"
+        - name: "minimax-m4"
+        - name: "muse-spark-1.2-contributor"
+        - name: "muse-spark-1.3-contributor"
+        - name: "qwen3.7-plus"
+        - name: "qwen3.8-flash"
+        - name: "qwen3.8-max"
+        - name: "qwen4-max"
+        - name: "step-5"
+        - name: "subq-savant-1.4-free"
       name: "opencode-go"
     {{- if $zenKey }}
     - name: "opencode-zen"

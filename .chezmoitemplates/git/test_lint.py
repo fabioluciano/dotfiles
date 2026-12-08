@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 LINTER = Path(__file__).resolve().parents[2] / "private_dot_local/bin/executable_dotfiles-lint"
 
@@ -17,8 +18,13 @@ class DotfilesLintTests(unittest.TestCase):
         if not shutil.which("bash"):
             self.skipTest("bash is required")
 
-        with tempfile.TemporaryDirectory() as temporary:
+        source_root = LINTER.parents[2]
+        with mock.patch.dict(os.environ, {"TMPDIR": str(source_root)}):
+            with mock.patch.object(tempfile, "tempdir", None):
+                temporary_directory = tempfile.TemporaryDirectory(dir="/tmp")
+        with temporary_directory as temporary:
             base = Path(temporary)
+            self.assertNotIn(source_root, base.parents)
             source = base / "source"
             source.mkdir()
             (source / ".chezmoiscripts").mkdir()

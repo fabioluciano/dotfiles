@@ -1,0 +1,11 @@
+{{- /* chezmoi:template:missing-key=zero */ -}}
+{{- $bw := bitwardenFields "item" "dotfiles-tokens" -}}
+{{- $apiKey := "cpa-local" -}}
+{{- if and $bw.cpa_access_api_key $bw.cpa_access_api_key.value -}}{{- $apiKey = $bw.cpa_access_api_key.value -}}{{- end -}}
+providers:
+  proxy:
+    baseUrl: "http://127.0.0.1:8787/v1"
+    apiKey: "{{ $apiKey }}"
+    api: "openai-responses"
+    discovery:
+      type: "openai-models-list"
