@@ -1,0 +1,19 @@
+{
+  "anthropic_base_url": "http://127.0.0.1:8317",
+  "anthropic_buffered_request_timeout_seconds": 600,
+  "anthropic_pre_upstream_acquire_timeout_seconds": 15.0,
+  "anthropic_pre_upstream_memory_context_timeout_seconds": 2.0,
+  "compression_max_workers": 8,
+  "connect_timeout_seconds": 10,
+  "min_evidence": 5,
+  "no_ccr": true,
+  "no_subscription_tracking": true,
+  "openai_base_url": "http://127.0.0.1:8317",
+  "request_timeout": 300,
+  "retry_max_attempts": 3,
+  "rpm": 60,
+  "subscription_poll_interval": 300,
+  "target_ratio": 0.5,
+  "upstream_tcp_keepalive_seconds": 30,
+  "write_timeout_seconds": 150
+}

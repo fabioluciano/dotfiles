@@ -1,0 +1,12 @@
+{
+  "team": {
+    "ops": {
+      "maxAgents": 3,
+      "defaultAgentType": "claude",
+      "monitorIntervalMs": 30000,
+      "shutdownTimeoutMs": 15000
+    }
+  },
+  "setupCompleted": "2026-12-11T00:19:34-03:00",
+  "setupVersion": "5.8.10"
+}

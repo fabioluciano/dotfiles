@@ -1,0 +1,26 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "colorScheme": "tokyo night",
+  "model": "Gemini 4 Hydrogen (Low)",
+  "orchestrator": {
+    "planner": "Gemini 4 Neon (Low)",
+    "executor": "Gemini 4 Hydrogen (Low)"
+  },
+  "permissions": {
+    "allow": [
+      "command(git worktree)",
+      "command(../docs/tools/lane-merge.sh)",
+      "command(cargo test -p tessera-i18n)"
+    ]
+  },
+  "toolPermission": "always-proceed",
+  "trustedWorkspaces": [
+    "/Users/fabioluciano",
+    "/Users/fabioluciano/Developer/projects/tessera-tilling",
+    "/Users/fabioluciano/.local/share/chezmoi",
+    "/Users/fabioluciano/Developer/projects/org-tessera-tiling",
+    "/Users/fabioluciano/Developer/projects/org-tessera-tiling/tessera-tiling",
+    "/Users/fabioluciano/Developer/projects/org-tessera-tiling/tessera-tiling-src"
+  ],
+  "verbosity": "low"
+}
