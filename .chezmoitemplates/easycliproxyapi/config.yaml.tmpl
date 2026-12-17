@@ -229,7 +229,7 @@ routing:
   # When false, subagents are distributed across the credential pool via the fallback selector
   # for maximum parallel concurrency.
   # Ignored when routing.session-affinity is false.
-  session-affinity-subagents: true
+  session-affinity-subagents: false # subagentes distribuídos pelo pool, sem herdar a credencial do pai
   # Controls which credential failures rebind an established session to the failover credential:
   #   - "any" (default): any credential-attributed failure unbinds and rebinds on failover.
   #   - "quota": transient errors (408, 5xx, empty stream, buffer limit) fail over for that
