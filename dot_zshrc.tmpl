@@ -629,7 +629,7 @@ _zsh_completion_artifact_safe() {
     zmodload zsh/stat 2>/dev/null || return 1
     [[ -O $artifact && ! -L $artifact ]] || return 1
     zstat -H stat -- "$artifact" 2>/dev/null || return 1
-    (( (stat[mode] & 022) == 0 )) || return 1
+    (( (stat[mode] & 8#022) == 0 )) || return 1
 }
 
 _zsh_completion_snapshot_valid() {

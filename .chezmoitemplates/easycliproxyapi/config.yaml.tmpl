@@ -4,6 +4,26 @@
 {{- $bw := bitwardenFields "item" "dotfiles-tokens" -}}
 {{- $mimoKey := "" -}}
 {{- if $bw.mimo_api_key -}}{{- $mimoKey = $bw.mimo_api_key.value -}}{{- end -}}
+{{- /* MiniMax: a chave já vem exportada no shell (MINIMAX_API_KEY, via zsh-tokens-sync);
+        Bitwarden só cobre máquina nova, onde o token ainda não foi sincronizado. */ -}}
+{{- $mmKey := env "MINIMAX_API_KEY" -}}
+{{- /* index em vez de .minimax_api_key: sem missing-key=zero, campo ausente no vault abortaria o apply. */ -}}
+{{- $mmField := index $bw "minimax_api_key" -}}
+{{- if and (not $mmKey) $mmField $mmField.value -}}{{- $mmKey = $mmField.value -}}{{- end -}}
+{{- /* Cloudflare Workers AI: a base-url é por conta, então token e account id andam juntos;
+        index em vez de ponto para o apply não abortar enquanto o campo não existir no vault. */ -}}
+{{- $cfKey := "" -}}
+{{- $cfKeyField := index $bw "cloudflare_workers_api_key" -}}
+{{- if and $cfKeyField $cfKeyField.value -}}{{- $cfKey = $cfKeyField.value | trim -}}{{- end -}}
+{{- $cfAccount := "" -}}
+{{- $cfAccField := index $bw "cloudflare_account_id" -}}
+{{- if and $cfAccField $cfAccField.value -}}{{- $cfAccount = $cfAccField.value -}}{{- end -}}
+{{- /* A credencial do omp (/login cloudflare-workers-ai) é o JSON {"token","accountId"}; aceita esse formato colado no vault. */ -}}
+{{- if hasPrefix "{" $cfKey -}}
+{{-   $cfJson := $cfKey | fromJson -}}
+{{-   $cfKey = $cfJson.token | default "" -}}
+{{-   if not $cfAccount -}}{{- $cfAccount = $cfJson.accountId | default "" -}}{{- end -}}
+{{- end -}}
 {{- $ghToken := "" -}}
 {{- if $bw.github_token -}}{{- $ghToken = $bw.github_token.value -}}{{- end -}}
 {{- /* A chave tem que ser a mesma de management-secret-key no config.toml do app EasyCLIProxyAPI,
@@ -111,6 +131,14 @@ server:
     #   exclude: []                     # Additional interface patterns to exclude
     # auth-required: true               # Advertise auth=1 (credentials required)
     # Local persistent KV store settings (bbolt). Ignored when Home mode is enabled.
+
+    service-type: _ai-gateway._tcp
+    subtypes:
+      - _chat-completions
+      - _responses
+      - _messages
+      - _generate-content
+      - _interactions
   kv-store:
     # Disable local bbolt KV persistence and fall back to in-memory maps (default: false).
     disabled: false
@@ -181,9 +209,31 @@ access:
 #     max-string-bytes: 256
 #     staging-retention: 1m
 
+credentials:
+  concurrency:
+    cpa-heartbeat-timeout: 3s
+    cpa-cancel-bound: 5s
+    reclaim-grace: 5s
+    cleanup-interval: 5s
+    release-flush-interval: 250ms
+    release-max-backoff: 2s
+    busy-retry-min: 250ms
+    busy-retry-max: 1s
+    max-limit: 1000000
+  in-flight:
+    snapshot-interval: 2s
+    stale-after: 10s
+    max-part-bytes: 262144
+    max-part-count: 64
+    max-revision-bytes: 16777216
+    max-aggregate-groups: 100000
+    max-details: 10000
+    max-string-bytes: 256
+    staging-retention: 1m
+
 # Routing strategy for selecting credentials when multiple match.
 routing:
-  strategy: "round-robin" # round-robin (default), weighted-round-robin, fill-first
+  strategy: "weighted-round-robin" # round-robin (default), weighted-round-robin, fill-first
   # weighted-round-robin uses each credential's integer weight (default 1, maximum 1,000,000).
   # Non-positive weights exclude the credential while this strategy is active.
   # Sticky requests (including inherited and LCP bindings) also consume weighted credits
@@ -1377,9 +1427,11 @@ plugins:
   enabled: true
   dir: "plugins"
   # Additional plugin store registries. The built-in official registry is always included.
-  # store-sources:
-  #   - "https://example.com/cliproxy-plugins/registry.json"
+  store-sources:
+    - "https://raw.githubusercontent.com/stark-shadow/ecpa-plugins-store/main/registry.json"
   configs:
+    aistudio2api:
+      enabled: true
     # antigravity-priority (loja oficial): scheduler que tira a sessão de conta Antigravity
     # esgotada/em cooldown (o pin cross-account do CPA recusa esse failover). Revisado na v1.4.2.
     # Não precisa de excluded_models: as contas Antigravity só anunciam Claude com sufixo
@@ -1416,6 +1468,86 @@ plugins:
         source-url: https://raw.githubusercontent.com/router-for-me/CLIProxyAPI-Plugins-Store/main/registry.json
         install:
           type: github-release
+    gemini-cli:
+      enabled: true
+      store:
+        id: gemini-cli
+        name: Gemini CLI
+        description: A plugin that adds Gemini CLI upstream provider support to CLIProxyAPI through the native plugin ABI.
+        author: Luis Pater
+        version: 1.0.5
+        release-tag: v1.0.5
+        repository: https://github.com/router-for-me/cpa-plugin-gemini-cli
+        logo: https://avatars.githubusercontent.com/u/233033915?s=64&v=4
+        homepage: https://github.com/router-for-me/cpa-plugin-gemini-cli
+        license: MIT
+        tags:
+          - Provider
+        locales:
+          zh-CN:
+            description: 通过原生插件 ABI 为 CLIProxyAPI 增加 Gemini CLI 上游提供商支持的插件。
+        source-id: official
+        source-name: Official
+        source-url: https://raw.githubusercontent.com/router-for-me/CLIProxyAPI-Plugins-Store/main/registry.json
+        install:
+          type: github-release
+    omc-opencode-zen-free:
+      enabled: true
+    opencode-go-oauth:
+      enabled: true
+      store:
+        id: opencode-go-oauth
+        name: OpenCode Go oAuth Provider
+        description: Adds OpenCode Go / Go Plus OAuth device login, full 44-model catalog across Chat Completions, Responses, Anthropic Messages, and Gemini protocols, and per-model allowance usage tracking.
+        author: esauvisky
+        version: 0.1.14
+        release-tag: v0.1.14
+        repository: https://github.com/esauvisky/CLIProxyAPI-OpenCode-Go-Plugin
+        logo: https://raw.githubusercontent.com/esauvisky/CLIProxyAPI-OpenCode-Go-Plugin/main/assets/logo.png
+        homepage: https://github.com/esauvisky/CLIProxyAPI-OpenCode-Go-Plugin
+        license: MIT
+        tags:
+          - Provider
+          - OAuth
+          - OpenCode
+          - Quota
+          - Management
+        locales:
+          zh-CN:
+            description: 添加 OpenCode Go / Go Plus OAuth 设备码登录，支持涵盖 Chat Completions、Responses、Anthropic Messages 与 Gemini 四大协议的完整 44 模型目录以及按模型维度的配额用量追踪。
+        source-id: official
+        source-name: Official
+        source-url: https://raw.githubusercontent.com/router-for-me/CLIProxyAPI-Plugins-Store/main/registry.json
+        install:
+          type: github-release
+    quota-center:
+      enabled: true
+      store:
+        id: quota-center
+        name: Quota Center
+        description: A native CLIProxyAPI management plugin that consolidates Zhipu, MiniMax, Ark, OpenCode Go, Codex, Gemini, and Grok quota windows with masked credentials and CPA-native authentication.
+        author: RayenAlex
+        version: 0.2.3
+        release-tag: v0.2.3
+        repository: https://github.com/RayenAlex/quota-center
+        logo: https://raw.githubusercontent.com/RayenAlex/quota-center/main/docs/images/quota-center-logo.svg
+        homepage: https://github.com/RayenAlex/quota-center
+        license: MIT
+        tags:
+          - Management
+          - Quota
+          - Usage
+          - Dashboard
+        locales:
+          zh-CN:
+            description: 原生 CLIProxyAPI 管理插件，采用脱敏凭证与 CPA 原生认证，统一汇总展示智谱、MiniMax、方舟（Ark）、OpenCode Go、Codex、Gemini 与 Grok 的配额窗口。
+        source-id: official
+        source-name: Official
+        source-url: https://raw.githubusercontent.com/router-for-me/CLIProxyAPI-Plugins-Store/main/registry.json
+        install:
+          type: github-release
+    xiaoyiwork:
+      enabled: true
   # Optional plugin store auth rules. Secrets are read from environment variables.
   # Tokens are not stored in plugin manifests or node status.
   # store-auth:
@@ -1478,6 +1610,53 @@ plugins:
 
 api-keys:
   openai-compatibility:
+    {{- if $mmKey }}
+    # MiniMax: endpoint OpenAI-compatível (api.minimax.io/v1) do docs oficial; o /anthropic é só para clientes Claude.
+    - name: "minimax"
+      base-url: "https://api.minimax.io/v1"
+      disabled: false
+      priority: 10 # nomes em comum com o opencode-go (minimax-m4 etc.) vão para a chave direta
+      keys:
+        - api-key: "{{ $mmKey }}"
+      models:
+        - name: "MiniMax-M2"
+        - name: "MiniMax-M2.1"
+        - name: "MiniMax-M2.1-lightning"
+        - name: "MiniMax-M2.5"
+        - name: "MiniMax-M2.5-highspeed"
+        - name: "MiniMax-M2.5-lightning"
+        - name: "MiniMax-M2.7"
+        - name: "MiniMax-M2.7-highspeed"
+        - name: "MiniMax-M3"
+          alias: "minimax-m3"
+        - name: "MiniMax-M3.1-Flash"
+          alias: "minimax-m3.1-flash"
+        - name: "MiniMax-M3.1-Flash-Preview"
+        - name: "MiniMax-M4"
+          alias: "minimax-m4"
+    {{- end }}
+    {{- if and $cfKey $cfAccount }}
+    # Cloudflare Workers AI: só os modelos que respondem em /v1/chat/completions nesta conta (plano Free).
+    - name: "cloudflare-workers-ai"
+      base-url: "https://api.cloudflare.com/client/v4/accounts/{{ $cfAccount }}/ai/v1"
+      disabled: false
+      priority: 10
+      keys:
+        - api-key: "{{ $cfKey }}"
+      models:
+        - { name: "@cf/openai/gpt-oss-120b", alias: "cf-gpt-oss-120b" }
+        - { name: "@cf/openai/gpt-oss-20b", alias: "cf-gpt-oss-20b" }
+        - { name: "@cf/meta/llama-3.3-70b-instruct-fp8-fast", alias: "cf-llama-3.3-70b" }
+        - { name: "@cf/meta/llama-4-scout-17b-16e-instruct", alias: "cf-llama-4-scout" }
+        - { name: "@cf/mistralai/mistral-small-3.1-24b-instruct", alias: "cf-mistral-small-3.1" }
+        - { name: "@cf/mistral/mistral-7b-instruct-v0.2-lora", alias: "cf-mistral-7b-lora" }
+        - { name: "@cf/qwen/qwen3.8-27b", alias: "cf-qwen3.8-27b" }
+        - { name: "@cf/qwen/qwen2.5-coder-32b-instruct", alias: "cf-qwen2.5-coder-32b" }
+        - { name: "@cf/zai-org/glm-4.7-flash", alias: "cf-glm-4.7-flash" }
+        - { name: "@cf/ibm-granite/granite-4.0-h-micro", alias: "cf-granite-4.0-h-micro" }
+        - { name: "@cf/google/gemma-4-26b-a4b-it", alias: "cf-gemma-4-26b" }
+        - { name: "@cf/aisingapore/gemma-sea-lion-v4-27b-it", alias: "cf-gemma-sea-lion-v4" }
+    {{- end }}
     - base-url: "https://token-plan-sgp.xiaomimimo.com/v1"
       disabled: false
       priority: 10

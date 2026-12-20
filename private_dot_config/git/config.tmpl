@@ -25,7 +25,7 @@
 [includeIf "gitdir:{{ .chezmoi.homeDir }}/Projects/"]
   path = ~/.config/git/projects
 
-[includeIf "gitdir:{{ .chezmoi.homeDir }}/developer/"]
+[includeIf "gitdir/i:{{ .chezmoi.homeDir }}/developer/"]
   path = ~/.config/git/projects
 {{- end }}
 
@@ -36,8 +36,10 @@
   excludesfile = ~/.gitignore
   attributesfile = ~/.config/git/attributes
 
+{{- if eq .chezmoi.os "linux" }}
 [web]
   browser = firefox
+{{- end }}
 
 [push]
   default = current

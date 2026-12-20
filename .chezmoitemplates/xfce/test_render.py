@@ -217,7 +217,7 @@ class RenderTests(unittest.TestCase):
                         values = [child for child in node if child.tag != "property"]
                         node[:] = values + list(reversed(props))
                     live = ET.tostring(tree, encoding="unicode")
-                    target = targets / wrapper.name.removesuffix(".tmpl")
+                    target = targets / wrapper.name.removeprefix("create_").removesuffix(".tmpl")
                     target.write_text(live)
                     self.assertEqual(execute(), live)
                     managed = next(

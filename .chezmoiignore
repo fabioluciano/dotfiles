@@ -40,7 +40,9 @@ openspec/
 .config/cortile
 .config/environment.d
 .config/fontconfig
+.config/mimeapps.list
 .config/picom
+.config/pipewire
 .config/vicinae
 .config/xfce4
 .config/yay

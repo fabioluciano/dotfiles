@@ -9,10 +9,9 @@
     <string>proxy</string>
     <string>--host</string><string>127.0.0.1</string>
     <string>--port</string><string>8787</string>
-    <string>--mode</string><string>cache</string>
     <string>--code-aware</string>
     <string>--compression-max-workers</string><string>8</string>
-    <string>--target-ratio</string><string>0.5</string>
+    <string>--target-ratio</string><string>0.4</string>
     <string>--no-cache</string>
     <string>--no-rate-limit</string>
     <string>--no-subscription-tracking</string>
@@ -26,13 +25,18 @@
   <key>EnvironmentVariables</key>
   <dict>
     <key>HEADROOM_TOOL_DESC_MAX_CHARS</key><string>200</string>
+    <key>HEADROOM_TOOL_DESC_STRIP_SEMANTIC</key><string>1</string>
+    <!-- Medido com saídas reais de Bash: 5,7% -> 15,7% de redução. Leituras via cat/sed passam a ser
+         comprimidas com perda (sem CCR não há recuperação); o tool Read continua intocado. -->
+    <key>HEADROOM_PROTECT_READS</key><string>0</string>
+    <key>HEADROOM_SHELL_RESULT_MIN_CHARS</key><string>500</string>
     <key>HEADROOM_OUTPUT_SHAPER</key><string>1</string>
     <key>HEADROOM_VERBOSITY_LEVEL</key><string>3</string>
     <key>HEADROOM_OUTPUT_HOLDOUT</key><string>0.05</string>
   </dict>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
-  <key>StandardOutPath</key><string>/tmp/headroom.log</string>
-  <key>StandardErrorPath</key><string>/tmp/headroom.error.log</string>
+  <key>StandardOutPath</key><string>{{ .chezmoi.homeDir }}/Library/Logs/headroom.log</string>
+  <key>StandardErrorPath</key><string>{{ .chezmoi.homeDir }}/Library/Logs/headroom.error.log</string>
 </dict>
 </plist>

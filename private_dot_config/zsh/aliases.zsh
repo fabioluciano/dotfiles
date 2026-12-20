@@ -1,4 +1,4 @@
-[[ -t 1 ]] && alias du="ncdu --color dark -x"
+[[ -t 1 ]] && command -v ncdu >/dev/null 2>&1 && alias du="ncdu --color dark -x"
 if command -v eza >/dev/null 2>&1; then
     alias ls='eza --icons --git'
     alias ll='eza -l --icons --git'
@@ -12,7 +12,7 @@ command -v duf >/dev/null 2>&1 && alias df='duf' || true
 command -v procs >/dev/null 2>&1 && alias ps='procs' || true
 command -v viddy &>/dev/null && alias watch='viddy'
 
-wttr() { curl -s --max-time 10 "wttr.in/${1:-}"; }
+wttr() { curl -fsS --max-time 10 "https://wttr.in/${1:-}"; }
 
 alias g='git'
 alias gs='git status'
@@ -41,12 +41,14 @@ alias vim='nvim'
 alias vi='nvim'
 alias v='nvim'
 
-if command -v xsel &>/dev/null; then
-    alias pbcopy='xsel --clipboard --input'
-    alias pbpaste='xsel --clipboard --output'
-elif command -v xclip &>/dev/null; then
-    alias pbcopy='xclip -selection clipboard'
-    alias pbpaste='xclip -selection clipboard -o'
+if ! command -v pbcopy &>/dev/null; then
+    if command -v xsel &>/dev/null; then
+        alias pbcopy='xsel --clipboard --input'
+        alias pbpaste='xsel --clipboard --output'
+    elif command -v xclip &>/dev/null; then
+        alias pbcopy='xclip -selection clipboard'
+        alias pbpaste='xclip -selection clipboard -o'
+    fi
 fi
 
 alias reload='exec zsh -l'

@@ -34,7 +34,7 @@ pre-commit = "latest"
 
 # Node/Python tooling (moved off Homebrew so mise owns the versions)
 pnpm = "latest"
-"pipx:poetry" = "latest"    # pipx backend: vfox-poetry plugin is flaky
+"pipx:poetry" = { version = "latest", python = "3.14" } # pipx backend: vfox-poetry plugin is flaky
 "pipx:posting" = { version = "latest", python = "3.13" }
 pipx = "latest"             # note: `uv tool` / `uvx` already cover this
 "npm:typescript" = "latest"
@@ -95,8 +95,8 @@ tflint = "latest"
 helm-ls = "latest"
 "npm:markdownlint-cli" = "latest"
 "npm:@mdx-js/language-server" = "latest"
-"pipx:cmake-language-server" = "latest"
-"pipx:cmakelint" = "latest"
+"pipx:cmake-language-server" = { version = "latest", python = "3.14" }
+"pipx:cmakelint" = { version = "latest", python = "3.14" }
 "npm:tree-sitter-cli" = { version = "latest", npm_args = "--ignore-scripts=false" }
 "npm:@mimo-ai/cli" = "0.1.16"   # MiMo Code (Xiaomi) — binário `mimo`; mise pula o postinstall, o launcher baixa o binário nativo (FDS) na 1a execução
 
@@ -117,7 +117,7 @@ jobs = 4
 shell_out = true
 
 [env]
-{{- if not (has .machineName .personal_machines) }}
+{{- if eq (includeTemplate "is-work-machine.tmpl" .) "true" }}
 npm_config_registry = "https://registry.npmmirror.com"
 {{- end }}
 
@@ -145,8 +145,10 @@ description = "Sync Neovim plugins headlessly"
 run = """
 if [ "$(uname)" = "Darwin" ]; then
   "$(brew --prefix tpm)/share/tpm/bin/update_plugins" all
+elif [ -x /usr/share/tmux-plugin-manager/bin/update_plugins ]; then
+  /usr/share/tmux-plugin-manager/bin/update_plugins all
 else
-  ~/.tmux/plugins/tpm/bin/update_plugins all
+  ~/.config/tmux/plugins/tpm/bin/update_plugins all
 fi
 """
 description = "Update tmux TPM plugins"
@@ -226,11 +228,11 @@ run = "mise doctor"
 description = "Run mise doctor"
 
 [tasks.lint]
-run = "bash $(chezmoi source-path)/private_dot_local/bin/executable_dotfiles-lint --strict"
+run = 'bash "$(chezmoi source-path)/private_dot_local/bin/executable_dotfiles-lint" --strict'
 description = "Run strict non-mutating dotfiles checks"
 
 [tasks.lint-report]
-run = "bash $(chezmoi source-path)/private_dot_local/bin/executable_dotfiles-lint --report"
+run = 'bash "$(chezmoi source-path)/private_dot_local/bin/executable_dotfiles-lint" --report'
 description = "Run all dotfiles checks without blocking on failures"
 
 [plugins]

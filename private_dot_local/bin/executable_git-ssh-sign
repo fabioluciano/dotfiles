@@ -35,8 +35,9 @@ args[input_index]=-
 (
     socket=$(gpgconf --list-dirs agent-ssh-socket 2>/dev/null) || socket=''
     if [[ -s "$key" && -S "$socket" ]] &&
-        gpg-connect-agent 'scd serialno' /bye >/dev/null 2>&1 &&
-        SSH_AUTH_SOCK="$socket" /usr/bin/ssh-keygen "${args[@]}" < "$scratch/payload" > "$scratch/signature"; then
+        # A busy card (another signer) fails once; retry before the Touch ID fallback.
+        { for _ in 1 2 3 4 5; do gpg-connect-agent 'scd serialno' /bye >/dev/null 2>&1 && break; sleep 1; false; done; } &&
+        SSH_AUTH_SOCK="$socket" /usr/bin/ssh-keygen -U "${args[@]}" < "$scratch/payload" > "$scratch/signature"; then
         exit 0
     fi
     if [[ "$(uname -s)" == "Darwin" ]]; then
@@ -54,15 +55,19 @@ args[input_index]=-
         fi
     else
         linux_key="$HOME/.ssh/linux_fingerprint"
-        if [[ -s "${linux_key}.pub" ]]; then
-            if ! command -v fprintd-verify >/dev/null 2>&1 || {
+        if [[ -s "$linux_key" && -s "${linux_key}.pub" ]]; then
+            if command -v fprintd-verify >/dev/null 2>&1; then
                 printf '%s\n' 'YubiKey indisponivel. Toque no sensor de digital para assinar o commit...' >&2
-                fprintd-verify >&2
-            }; then
-                args[key_index]="$linux_key"
-                if /usr/bin/ssh-keygen "${args[@]}" < "$scratch/payload" > "$scratch/signature"; then
-                    exit 0
+                if fprintd-verify >&2; then
+                    args[key_index]="$linux_key"
+                    if /usr/bin/ssh-keygen "${args[@]}" < "$scratch/payload" > "$scratch/signature"; then
+                        exit 0
+                    fi
+                else
+                    printf '%s\n' 'Verificacao da digital falhou.' >&2
                 fi
+            else
+                printf '%s\n' 'YubiKey indisponivel e fprintd-verify ausente; recusando assinatura sem biometria.' >&2
             fi
         fi
     fi

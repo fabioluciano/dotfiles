@@ -52,8 +52,8 @@ set-option -g allow-passthrough on  # Allow terminal escape sequences (images in
 
 # Ensure Homebrew bash (4+) is found before system bash (3.2) for plugins
 # Uses run-shell so $(brew --prefix) is expanded by the user's shell (zsh)
-if-shell 'command -v brew' {
-    run-shell 'brew_prefix=$(brew --prefix); tmux set-environment -g PATH "${brew_prefix}/bin:${PATH}"'
+if-shell '[ -x /opt/homebrew/bin/brew ] || [ -x /usr/local/bin/brew ] || command -v brew >/dev/null 2>&1' {
+    run-shell 'brew_bin=$(command -v brew 2>/dev/null || ([ -x /opt/homebrew/bin/brew ] && echo /opt/homebrew/bin/brew) || echo /usr/local/bin/brew); brew_prefix=$("$brew_bin" --prefix); tmux set-environment -g PATH "${brew_prefix}/bin:${PATH}"'
 }
 
 # Make vault-backed exports available to status plugins spawned by tmux.
@@ -226,16 +226,15 @@ set -g @powerkit_plugin_aiquotas_providers "zai,openai,deepseek,minimax,kimicode
 set -g @powerkit_plugin_aiquotas_cache_ttl "300"
 set -g @powerkit_plugin_aiquotas_compact_content "true"
 
-#  Plugin: Bitbucket
+#  Plugin: Bitbucket (credenciais via ambiente do servidor tmux)
 set -g @powerkit_plugin_bitbucket_type "cloud"
-set -g @powerkit_plugin_bitbucket_repos "{{ .github_user }}/testea"
 set -g @powerkit_plugin_bitbucket_email "{{ .email }}"
-set -g @powerkit_plugin_bitbucket_token "$BITBUCKET_TOKEN"
+set-option -gu @powerkit_plugin_bitbucket_token
 
-#  Plugin: Jira
-set -g @powerkit_plugin_jira_domain "$JIRA_DOMAIN"
-set -g @powerkit_plugin_jira_email "$JIRA_EMAIL"
-set -g @powerkit_plugin_jira_token "$JIRA_TOKEN"
+#  Plugin: Jira (credenciais via ambiente do servidor tmux)
+set-option -gu @powerkit_plugin_jira_domain
+set-option -gu @powerkit_plugin_jira_email
+set-option -gu @powerkit_plugin_jira_token
 set -g @powerkit_plugin_jira_keybinding_issues "M-j"
 
 #  Plugin: GitHub
@@ -290,6 +289,10 @@ if-shell '[ -f /usr/share/tmux-plugin-manager/tpm ]' {
     if-shell '[ -f /opt/homebrew/opt/tpm/share/tpm/tpm ]' {
         run '/opt/homebrew/opt/tpm/share/tpm/tpm'
     } {
-        run '~/.config/tmux/plugins/tpm/tpm'
+        if-shell '[ -f /usr/local/opt/tpm/share/tpm/tpm ]' {
+            run '/usr/local/opt/tpm/share/tpm/tpm'
+        } {
+            run '~/.config/tmux/plugins/tpm/tpm'
+        }
     }
 }

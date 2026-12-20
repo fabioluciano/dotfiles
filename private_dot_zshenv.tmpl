@@ -6,19 +6,21 @@
 # break (or silently mojibake) without an explicit locale.
 # Do not export a locale that the host has not generated: that makes Arch
 # shells print noisy warnings before user configuration has a chance to run.
-_zsh_utf8_locale=
-if command -v locale >/dev/null 2>&1; then
-  _zsh_available_locales=$(locale -a 2>/dev/null || :)
-  case $'\n'"$_zsh_available_locales"$'\n' in
-    *$'\nen_US.UTF-8\n'*|*$'\nen_US.utf8\n'*) _zsh_utf8_locale=en_US.UTF-8 ;;
-    *$'\nC.UTF-8\n'*|*$'\nC.utf8\n'*) _zsh_utf8_locale=C.UTF-8 ;;
-  esac
+if [[ "${LANG:-}" != *UTF-8* && "${LANG:-}" != *utf8* ]]; then
+  _zsh_utf8_locale=
+  if command -v locale >/dev/null 2>&1; then
+    _zsh_available_locales=$(locale -a 2>/dev/null || :)
+    case $'\n'"$_zsh_available_locales"$'\n' in
+      *$'\nen_US.UTF-8\n'*|*$'\nen_US.utf8\n'*) _zsh_utf8_locale=en_US.UTF-8 ;;
+      *$'\nC.UTF-8\n'*|*$'\nC.utf8\n'*) _zsh_utf8_locale=C.UTF-8 ;;
+    esac
+  fi
+  if [[ -n $_zsh_utf8_locale ]]; then
+    export LANG="$_zsh_utf8_locale"
+    export LC_CTYPE="$_zsh_utf8_locale"
+  fi
+  unset _zsh_available_locales _zsh_utf8_locale
 fi
-if [[ -n $_zsh_utf8_locale ]]; then
-  export LANG="$_zsh_utf8_locale"
-  export LC_CTYPE="$_zsh_utf8_locale"
-fi
-unset _zsh_available_locales _zsh_utf8_locale
 
 # mise shims — garante as versoes gerenciadas pelo mise tambem em shells
 # NAO-interativos, scripts e processos que dao spawn em zsh. O `mise activate`
@@ -30,7 +32,7 @@ unset _zsh_available_locales _zsh_utf8_locale
 # pacotes que fazem fetch no postinstall (tree-sitter-cli, playwright, etc.).
 # O bundle abaixo e gerado pelo chezmoi script run_before_05-macos-node-ca-bundle.
 {{- if eq .chezmoi.os "darwin" }}
-{{- if not (has .machineName .personal_machines) }}
+{{- if eq (includeTemplate "is-work-machine.tmpl" .) "true" }}
 _node_ca_bundle="${XDG_STATE_HOME:-$HOME/.local/state}/node-ca-bundle.pem"
 [ -r "$_node_ca_bundle" ] && export NODE_EXTRA_CA_CERTS="$_node_ca_bundle"
 unset _node_ca_bundle

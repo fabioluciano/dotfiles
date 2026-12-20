@@ -20,10 +20,11 @@ modelRoles:
   designer: proxy/gemini-4-hydrogen
   commit: proxy/gemini-3.8-flash
   tiny: proxy/gemini-2.5-flash-lite
-  task: proxy/gemini-4-hydrogen
+  task: proxy/gemini-4-hydrogen,proxy/claude-sonnet-5-5
   advisor: proxy/gemini-4-hydrogen
   memory: proxy/gemini-3.8-flash
-  judge: proxy/gemini-3.8-flash
+  # Clef: modelo de decisão (respostas tipadas com probabilidade) da Workers AI; credencial via /login cloudflare-workers-ai.
+  judge: cloudflare-workers-ai/@cf/cloudflare/clef
   web: web/parallel
 # Antigravity (CPA) rejects omp's full default prompt with bare 429 RESOURCE_EXHAUSTED; use a lean template there.
 systemPromptTemplates:
@@ -53,9 +54,9 @@ retry:
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4-pro"
       - "proxy/claude-sonnet-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
+      - "proxy/minimax-m4"
       - "proxy/mimo-v2.6-pro"
-      - "proxy/fusion-standard"
+      - "proxy/copilot/fusion-standard"
     smol:
       - "proxy/gemini-3.5-flash-lite"
       - "proxy/gemini-2.5-flash-lite"
@@ -68,7 +69,7 @@ retry:
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4.1-flash"
       - "proxy/claude-haiku-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
+      - "proxy/minimax-m3.1-flash"
       - "proxy/mimo-v2.6-flash"
     slow:
       - "proxy/gemini-4-hydrogen"
@@ -81,9 +82,9 @@ retry:
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4-pro"
       - "proxy/claude-opus-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
+      - "proxy/minimax-m4"
       - "proxy/mimo-v2.6-pro"
-      - "proxy/fusion-standard"
+      - "proxy/copilot/fusion-standard"
     vision:
       - "proxy/gemini-4-hydrogen"
       - "proxy/gemini-4-neon"
@@ -95,9 +96,9 @@ retry:
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4.1-flash"
       - "proxy/claude-sonnet-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
+      - "proxy/minimax-m4"
       - "proxy/mimo-v2.6-pro"
-      - "proxy/fusion-standard"
+      - "proxy/copilot/fusion-standard"
     plan:
       - "proxy/gemini-4-hydrogen"
       - "proxy/gemini-4-neon"
@@ -109,23 +110,23 @@ retry:
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4-pro"
       - "proxy/claude-opus-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
+      - "proxy/minimax-m4"
       - "proxy/mimo-v2.6-pro"
-      - "proxy/fusion-standard"
+      - "proxy/copilot/fusion-standard"
     designer:
       - "proxy/gemini-4-hydrogen"
       - "proxy/gemini-4-neon"
       - "proxy/gemini-4-hydrogen-xhigh"
       - "proxy/gemini-3.8-flash"
       - "proxy/gemini-3.1-flash-image"
-      - "proxy/gpt-5.6-luna"
+      - "proxy/gpt-6-luna"
       - "proxy/muse-spark-1.3-contributor"
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4.1-flash"
       - "proxy/claude-sonnet-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
+      - "proxy/minimax-m4"
       - "proxy/mimo-v2.6-pro"
-      - "proxy/fusion-standard"
+      - "proxy/copilot/fusion-standard"
     commit:
       - "proxy/gemini-3.5-flash-lite"
       - "proxy/gemini-2.5-flash-lite"
@@ -137,8 +138,8 @@ retry:
       - "proxy/muse-spark-1.3-contributor"
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4-pro"
+      - "proxy/minimax-m3.1-flash"
       - "proxy/claude-haiku-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
       - "proxy/mimo-v2.6-flash"
     tiny:
       - "proxy/gemini-2.5-flash-lite"
@@ -150,9 +151,9 @@ retry:
       - "proxy/gemini-4-hydrogen-xhigh"
       - "proxy/muse-spark-1.3-contributor"
       - "proxy/grok-4.3"
+      - "proxy/minimax-m3.1-flash"
       - "proxy/deepseek-v4.1-flash"
       - "proxy/claude-haiku-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
       - "proxy/mimo-v2.6-flash"
     task:
       - "proxy/gemini-4-hydrogen"
@@ -164,9 +165,9 @@ retry:
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4.1-flash"
       - "proxy/claude-sonnet-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
+      - "proxy/minimax-m4"
       - "proxy/mimo-v2.6-pro"
-      - "proxy/fusion-standard"
+      - "proxy/copilot/fusion-standard"
     advisor:
       - "proxy/gemini-4-hydrogen"
       - "proxy/gemini-4-neon"
@@ -176,10 +177,10 @@ retry:
       - "proxy/muse-spark-1.3-contributor"
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4.1-flash"
+      - "proxy/minimax-m4"
       - "proxy/claude-sonnet-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
       - "proxy/mimo-v2.6-pro"
-      - "proxy/fusion-standard"
+      - "proxy/copilot/fusion-standard"
     memory:
       - "proxy/gemini-3.5-flash-lite"
       - "proxy/gemini-2.5-flash-lite"
@@ -191,23 +192,12 @@ retry:
       - "proxy/muse-spark-1.3-contributor"
       - "proxy/grok-4.3"
       - "proxy/deepseek-v4-pro"
+      - "proxy/minimax-m3.1-flash"
       - "proxy/claude-haiku-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
       - "proxy/mimo-v2.6-flash"
     judge:
-      - "proxy/gemini-3.5-flash-lite"
-      - "proxy/gemini-2.5-flash-lite"
-      - "proxy/gemini-3.8-flash"
-      - "proxy/gemini-3-flash"
-      - "proxy/gemini-4-neon"
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-hydrogen-xhigh"
-      - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4.1-flash"
-      - "proxy/claude-sonnet-5-5"
-      - "proxy/xiaoyiwork/Auto-Model"
-      - "proxy/mimo-v2.6-flash"
+      - "proxy/gemini-decision-1"
+      - "cloudflare-workers-ai/@cf/cloudflare/clef-flash"
     image: []
     web:
       - "web/parallel"
@@ -232,7 +222,6 @@ compaction:
     "proxy/mimo-v2.6-flash": "f150000"
     "proxy/gemini-4-neon": "f150000"
     "proxy/gemini-3.8-flash": "f150000"
-    "proxy/xiaoyiwork/Auto-Model": "f150000"
   idleEnabled: true
   idleThresholdTokens: 400000
   experimentalContextManagement: true
@@ -263,8 +252,6 @@ disabledProviders:
   - gitlab-duo
   - gitlab-duo-agent
   - llama.cpp
-  - minimax
-  - minimax-code
   - openai-codex
   - opencode
   - opencode-zen

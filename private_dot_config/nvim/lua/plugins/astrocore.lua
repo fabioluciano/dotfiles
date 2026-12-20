@@ -29,7 +29,9 @@ return {
         title = true,
         splitbelow = true,
         splitright = true,
-        diffopt = vim.opt.diffopt + "vertical",
+        -- String, not vim.opt object: lazy opts merge drops the metatable and
+        -- Neovim 0.13 rejects the resulting Dict ("Invalid 'diffopt'").
+        diffopt = "internal,filler,closeoff,indent-heuristic,inline:char,linematch:40,vertical",
         linebreak = true,
         cursorline = true,
         breakindent = true,
@@ -45,7 +47,7 @@ return {
         },
         relativenumber = false,
         number = true,
-        spell = false, -- Disabled globally, enabled per filetype
+        spell = false,          -- Disabled globally, enabled per filetype
         spelllang = { "en", "pt" },
         spelloptions = "camel", -- Check camelCase words separately
         signcolumn = "yes:1",
@@ -105,9 +107,9 @@ return {
           desc = "Lint after meaningful editing boundaries",
           callback = function(args)
             if
-              not package.loaded["lint"]
-              or vim.bo[args.buf].buftype ~= ""
-              or require("utils.buffer").is_large(args.buf)
+                not package.loaded["lint"]
+                or vim.bo[args.buf].buftype ~= ""
+                or require("utils.buffer").is_large(args.buf)
             then
               return
             end

@@ -43,14 +43,14 @@ scan_timeout = 30
 [palettes.tokyo_night]
 color_fg = "#c0caf5"
 color_bg = "#1a1b26"
-blue     = "#7aa2f7"
-cyan     = "#7dcfff"
-green    = "#9ece6a"
-purple   = "#bb9af7"
-red      = "#f7768e"
-yellow   = "#e0af68"
-orange   = "#ff9e64"
-white    = "#c0caf5"
+blue = "#7aa2f7"
+cyan = "#7dcfff"
+green = "#9ece6a"
+purple = "#bb9af7"
+red = "#f7768e"
+yellow = "#e0af68"
+orange = "#ff9e64"
+white = "#c0caf5"
 
 # OS symbol
 [os]
@@ -58,12 +58,12 @@ disabled = false
 format = "[$symbol](bold white) "
 
 [os.symbols]
-Macos  = "󰀵"
-Arch   = "󰣇"
+Macos = "󰀵"
+Arch = "󰣇"
 Ubuntu = "󰕈"
 Debian = "󰣚"
 Fedora = "󰣛"
-Linux  = "󰌽"
+Linux = "󰌽"
 
 # Username
 [username]
@@ -266,7 +266,7 @@ disabled = true
 
 [custom.jj]
 command = "jj log --ignore-working-copy -r @ --no-graph -T 'change_id.short(8)'"
-when = "jj root --quiet --ignore-working-copy 2>/dev/null"
+detect_folders = [".jj"]
 format = "on [$output]($style) "
 style = "bold purple"
 disabled = false

@@ -7,7 +7,7 @@ elif command -v smug &>/dev/null && [ -f "${HOME}/.config/smug/main.yml" ]; then
   # Start a bootstrap session, run smug from inside it (has tty now),
   # smug creates the real 'main' session, then we switch to it
   exec tmux new-session -A -s bootstrap -c ~ \
-    "smug start main 2>/dev/null; tmux select-window -t main:system; tmux switch-client -t main; tmux kill-session -t bootstrap"
+    "if smug start main 2>/dev/null; then tmux select-window -t main:system; tmux switch-client -t main; tmux kill-session -t bootstrap; else exec \$SHELL -l; fi"
 else
   # Fallback: plain tmux session if smug is not configured
   exec tmux new-session -A -s main
