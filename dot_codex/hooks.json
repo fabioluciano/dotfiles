@@ -30,6 +30,15 @@
             "timeout": 60
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook codex"
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -79,6 +88,18 @@
           {
             "command": "'/Users/fabioluciano/Library/Application Support/Bartender/NotchBar/AgentStatus/hooks/codex-notify-hook.sh' # notchbar-agents-codex-hook",
             "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "codegraph prompt-hook",
+            "commandWindows": "codegraph.cmd prompt-hook",
+            "timeout": 60,
+            "statusMessage": "Checking CodeGraph",
+            "additionalContextLimit": 10000
           }
         ]
       }

@@ -4,10 +4,6 @@
 {{- $bw := bitwardenFields "item" "dotfiles-tokens" -}}
 {{- $mimoKey := "" -}}
 {{- if $bw.mimo_api_key -}}{{- $mimoKey = $bw.mimo_api_key.value -}}{{- end -}}
-{{- $ocKey := "" -}}
-{{- if $bw.opencode_api_key -}}{{- $ocKey = $bw.opencode_api_key.value -}}{{- end -}}
-{{- $zenKey := $ocKey -}}
-{{- if and $bw.opencode_zen_api_key $bw.opencode_zen_api_key.value -}}{{- $zenKey = $bw.opencode_zen_api_key.value -}}{{- end -}}
 {{- $ghToken := "" -}}
 {{- if $bw.github_token -}}{{- $ghToken = $bw.github_token.value -}}{{- end -}}
 {{- /* A chave tem que ser a mesma de management-secret-key no config.toml do app EasyCLIProxyAPI,
@@ -205,7 +201,7 @@ routing:
   # CPA preserves the retained credential and concurrency slot instead of redispatching each turn.
   # For OAuth/file credentials, add a top-level numeric "weight" field to the auth JSON.
   # Enable universal session-sticky routing for all clients.
-  # Explicit Claude Code, Codex, OpenCode, pi, and generic (X-Session-ID) session headers
+  # Explicit Claude Code, Codex, pi, and generic (X-Session-ID) session headers
   # are preferred, followed by prompt_cache_key, Responses conversation IDs, legacy body IDs,
   # execution session identity, Merkle LCP prefix/compaction matching, derived session
   # identity, and the existing first-message hash fallback.
@@ -1484,7 +1480,7 @@ api-keys:
   openai-compatibility:
     - base-url: "https://token-plan-sgp.xiaomimimo.com/v1"
       disabled: false
-      priority: 10 # SGP antes de opencode-go para modelos em comum (mimo)
+      priority: 10
       connection-pool:
         enabled: true
         idle-conn-timeout: "300s"
@@ -1502,86 +1498,3 @@ api-keys:
         - name: "mimo-v2.6-flash"
         - name: "mimo-v2.6-pro-ultraspeed"
       name: "xiaomi-mimo-sgp"
-    - base-url: "https://opencode.ai/inference/go/openai/v1"
-      disabled: false
-      priority: 0 # fallback para mimo; demais modelos (beam/glm/kimi) só existem aqui
-      connection-pool:
-        enabled: true
-        idle-conn-timeout: "300s"
-        max-idle-conns-per-host: 2
-      request-scoped-errors:
-        - status: 400
-          match:
-            - "maximum_context_length"
-            - "context_length_exceeded"
-          action: "stop"
-      headers:
-        x-opencode-session: "ses_cpa_opencode_go"
-      keys:
-        - api-key: "{{ $ocKey }}"
-      models:
-        - name: "beam-contributor"
-        - name: "claude-haiku-5-5"
-        - name: "deepseek-v4-pro"
-        - name: "deepseek-v4.1-flash"
-        - name: "gemini-4-argon"
-        - name: "gemini-decision-1"
-        - name: "glm-5.3"
-        - name: "glm-5.3-flash"
-        - name: "glm-5.4"
-        - name: "gpt-5.6-luna"
-        - name: "gpt-6-luna"
-        - name: "gpt-6-luna-decision"
-        - name: "grok-4.7"
-        - name: "hy3"
-        - name: "hy4"
-        - name: "hy4-flash"
-        - name: "hy4-preview"
-        - name: "iceman-contributor-free"
-        - name: "jev-1.14"
-        - name: "kimi-k3"
-        - name: "kimi-k3.1-pro"
-        - name: "longcat-2.5"
-        - name: "mimo-v2.6-flash"
-        - name: "mimo-v2.6-pro"
-        - name: "minimax-m3"
-        - name: "minimax-m3.1-flash"
-        - name: "minimax-m4"
-        - name: "muse-spark-1.2-contributor"
-        - name: "muse-spark-1.3-contributor"
-        - name: "qwen3.7-plus"
-        - name: "qwen3.8-flash"
-        - name: "qwen3.8-max"
-        - name: "qwen4-max"
-        - name: "step-5"
-        - name: "subq-savant-1.4-free"
-      name: "opencode-go"
-    {{- if $zenKey }}
-    - name: "opencode-zen"
-      base-url: "https://opencode.ai/inference/openai/v1"
-      headers:
-        x-opencode-session: "$X-Session-ID"
-      keys:
-        - api-key: {{ $zenKey | quote }}
-      models:
-        - { name: "claude-haiku-5-5", alias: "zen-claude-haiku-5-5", max-context-length: 1000000 }
-        - { name: "claude-opus-5-5", alias: "zen-claude-opus-5-5", max-context-length: 1000000 }
-        - { name: "claude-sonnet-5-5", alias: "zen-claude-sonnet-5-5", max-context-length: 1000000 }
-        - { name: "deepseek-v4-pro", alias: "zen-deepseek-v4-pro", max-context-length: 1000000 }
-        - { name: "deepseek-v4.1-flash", alias: "zen-deepseek-v4.1-flash", max-context-length: 1000000 }
-        - { name: "gemini-4-argon", alias: "zen-gemini-4-argon", max-context-length: 1048576 }
-        - { name: "gemini-4-carbon", alias: "zen-gemini-4-carbon", max-context-length: 1048576 }
-        - { name: "gemini-4-hydrogen", alias: "zen-gemini-4-hydrogen", max-context-length: 1048576 }
-        - { name: "gemini-4-neon", alias: "zen-gemini-4-neon", max-context-length: 1048576 }
-        - { name: "gpt-6-luna", alias: "zen-gpt-6-luna", max-context-length: 1050000 }
-        - { name: "gpt-6-sol", alias: "zen-gpt-6-sol", max-context-length: 1050000 }
-        - { name: "gpt-6.1-sol", alias: "zen-gpt-6.1-sol", max-context-length: 1050000 }
-        - { name: "gpt-6.2-astra", alias: "zen-gpt-6.2-astra", max-context-length: 1050000 }
-        - { name: "gpt-6.2-sol", alias: "zen-gpt-6.2-sol", max-context-length: 1050000 }
-        - { name: "grok-4.7", alias: "zen-grok-4.7", max-context-length: 500000 }
-        - { name: "kimi-k3.1-pro", alias: "zen-kimi-k3.1-pro", max-context-length: 1048576 }
-        - { name: "mistral-large-4", alias: "zen-mistral-large-4", max-context-length: 524288 }
-        - { name: "muse-ember-1.0", alias: "zen-muse-ember-1.0", max-context-length: 1048576 }
-        - { name: "muse-wonder-1.0", alias: "zen-muse-wonder-1.0", max-context-length: 1048576 }
-        - { name: "qwen3.8-max", alias: "zen-qwen3.8-max", max-context-length: 262144 }
-    {{- end }}

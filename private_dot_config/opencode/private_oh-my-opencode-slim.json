@@ -1,0 +1,373 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "preset": "mixed",
+  "presets": {
+    "mixed": {
+      "orchestrator": {
+        "model": [
+          "headroom/claude-sonnet-5-5",
+          "headroom/gpt-6.1-sol",
+          "headroom/gemini-4-hydrogen",
+          "headroom/grok-4.7",
+          "headroom/mimo-v2.6-pro"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "headroom/claude-opus-5-5",
+          "headroom/gpt-6.3-astra",
+          "headroom/gemini-4-hydrogen-xhigh",
+          "headroom/grok-4.7",
+          "headroom/muse-wonder-full-1.0"
+        ],
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": [
+          "headroom/gemini-3.8-flash",
+          "headroom/mimo-v2.6-flash",
+          "headroom/gpt-6-luna",
+          "headroom/claude-haiku-5-5",
+          "headroom/grok-3-mini-fast"
+        ],
+        "skills": []
+      },
+      "designer": {
+        "model": [
+          "headroom/gemini-4-hydrogen-high",
+          "headroom/claude-sonnet-5-5",
+          "headroom/gpt-6.1-terra",
+          "headroom/muse-wonder-1.0",
+          "headroom/grok-4.6"
+        ],
+        "skills": []
+      },
+      "fixer": {
+        "model": [
+          "headroom/gpt-6.1-terra",
+          "headroom/claude-sonnet-5",
+          "headroom/mimo-v2.6-pro-ultraspeed",
+          "headroom/grok-build-0.1",
+          "headroom/gemini-3.8-flash"
+        ],
+        "skills": []
+      }
+    },
+    "anthropic": {
+      "orchestrator": {
+        "model": [
+          "headroom/claude-sonnet-5-5",
+          "headroom/claude-sonnet-5",
+          "headroom/claude-sonnet-4-6"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "headroom/claude-opus-5-5",
+          "headroom/claude-opus-5",
+          "headroom/claude-opus-4-8"
+        ],
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": [
+          "headroom/claude-haiku-5-5",
+          "headroom/claude-haiku-4-5-20251001",
+          "headroom/claude-sonnet-4-6"
+        ],
+        "skills": []
+      },
+      "designer": {
+        "model": [
+          "headroom/claude-sonnet-5-5",
+          "headroom/claude-opus-5",
+          "headroom/claude-sonnet-5"
+        ],
+        "skills": []
+      },
+      "fixer": {
+        "model": [
+          "headroom/claude-sonnet-5",
+          "headroom/claude-sonnet-4-6",
+          "headroom/claude-haiku-5-5"
+        ],
+        "skills": []
+      }
+    },
+    "openai": {
+      "orchestrator": {
+        "model": [
+          "headroom/gpt-6.1-sol",
+          "headroom/gpt-6.2-sol",
+          "headroom/gpt-6-sol"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "headroom/gpt-6.3-astra",
+          "headroom/gpt-6.2-sol",
+          "headroom/gpt-6.1-sol"
+        ],
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": [
+          "headroom/gpt-6-luna",
+          "headroom/gpt-5.6-luna",
+          "headroom/gpt-6-chat-thinking"
+        ],
+        "skills": []
+      },
+      "designer": {
+        "model": [
+          "headroom/gpt-6.1-terra",
+          "headroom/gpt-6-luna",
+          "headroom/gpt-6.2-astra"
+        ],
+        "skills": []
+      },
+      "fixer": {
+        "model": [
+          "headroom/gpt-6.1-terra",
+          "headroom/gpt-6.1-sol",
+          "headroom/gpt-6-luna"
+        ],
+        "skills": []
+      }
+    },
+    "antigravity": {
+      "orchestrator": {
+        "model": [
+          "headroom/gemini-4-hydrogen",
+          "headroom/gemini-helium",
+          "headroom/gemini-3.8-flash"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "headroom/gemini-4-hydrogen-xhigh",
+          "headroom/gemini-helium-xhigh",
+          "headroom/gemini-4-hydrogen-high"
+        ],
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": [
+          "headroom/gemini-3.8-flash",
+          "headroom/gemini-3-flash",
+          "headroom/gemini-2.5-flash"
+        ],
+        "skills": []
+      },
+      "designer": {
+        "model": [
+          "headroom/gemini-4-hydrogen-high",
+          "headroom/gemini-helium-high",
+          "headroom/gemini-3.8-flash"
+        ],
+        "skills": []
+      },
+      "fixer": {
+        "model": [
+          "headroom/gemini-helium",
+          "headroom/gemini-3.8-flash",
+          "headroom/gemini-2.5-flash-thinking"
+        ],
+        "skills": []
+      }
+    },
+    "xai": {
+      "orchestrator": {
+        "model": [
+          "headroom/grok-4.7",
+          "headroom/grok-4.6",
+          "headroom/grok-4.5"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "headroom/grok-4.7",
+          "headroom/grok-4.20-0309-reasoning",
+          "headroom/grok-4.6"
+        ],
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": [
+          "headroom/grok-3-mini-fast",
+          "headroom/grok-3-mini",
+          "headroom/grok-4.7-build-fast"
+        ],
+        "skills": []
+      },
+      "designer": {
+        "model": [
+          "headroom/grok-4.6",
+          "headroom/grok-4.5",
+          "headroom/grok-4.3"
+        ],
+        "skills": []
+      },
+      "fixer": {
+        "model": [
+          "headroom/grok-build-0.1",
+          "headroom/grok-4.7-build-fast",
+          "headroom/grok-composer-2.5-fast"
+        ],
+        "skills": []
+      }
+    },
+    "meta": {
+      "orchestrator": {
+        "model": [
+          "headroom/muse-spark-1.3",
+          "headroom/muse-spark-1.2",
+          "headroom/muse-spark-1.1"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "headroom/muse-wonder-full-1.0",
+          "headroom/muse-wonder-1.0",
+          "headroom/muse-spark-1.3"
+        ],
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": [
+          "headroom/muse-ember-1.1",
+          "headroom/muse-ember-1.0",
+          "headroom/muse-spark-1.1"
+        ],
+        "skills": []
+      },
+      "designer": {
+        "model": [
+          "headroom/muse-wonder-1.0",
+          "headroom/muse-spark-1.3",
+          "headroom/muse-spark-1.2"
+        ],
+        "skills": []
+      },
+      "fixer": {
+        "model": [
+          "headroom/muse-spark-1.3",
+          "headroom/muse-ember-1.1",
+          "headroom/muse-spark-1.2"
+        ],
+        "skills": []
+      }
+    },
+    "xiaomi": {
+      "orchestrator": {
+        "model": [
+          "headroom/mimo-v2.6-pro",
+          "headroom/mimo-v2.6-pro-ultraspeed",
+          "headroom/mimo-v2.6-flash"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "headroom/mimo-v2.6-pro",
+          "headroom/mimo-v2.6-pro-ultraspeed"
+        ],
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": [
+          "headroom/mimo-v2.6-flash",
+          "headroom/mimo-v2.6-pro-ultraspeed"
+        ],
+        "skills": []
+      },
+      "designer": {
+        "model": [
+          "headroom/mimo-v2.6-pro",
+          "headroom/mimo-v2.6-flash"
+        ],
+        "skills": []
+      },
+      "fixer": {
+        "model": [
+          "headroom/mimo-v2.6-pro-ultraspeed",
+          "headroom/mimo-v2.6-pro",
+          "headroom/mimo-v2.6-flash"
+        ],
+        "skills": []
+      }
+    },
+    "opencode-go": {
+      "orchestrator": {
+        "model": "opencode-go/minimax-m3",
+        "variant": "thinking",
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "opencode-go/qwen3.8-max",
+        "variant": "xhigh",
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "designer": {
+        "model": "opencode-go/kimi-k2.7-code",
+        "skills": []
+      },
+      "fixer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "observer": {
+        "model": "opencode-go/mimo-v2.5",
+        "skills": []
+      }
+    }
+  },
+  "fallback": {
+    "maxRetries": 1
+  },
+  "freshForIndependentWork": true
+}

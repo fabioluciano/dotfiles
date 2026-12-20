@@ -28,6 +28,9 @@ modelRoles:
 # Antigravity (CPA) rejects omp's full default prompt with bare 429 RESOURCE_EXHAUSTED; use a lean template there.
 systemPromptTemplates:
   "proxy/gemini-": ~/.omp/agent/prompts/antigravity.md
+contextFiles:
+  extra:
+    - MCP_POLICY.md
 advisor:
   enabled: true
   reviewMode: agent-end

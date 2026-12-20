@@ -40,34 +40,39 @@ args[input_index]=-
         exit 0
     fi
     if [[ "$(uname -s)" == "Darwin" ]]; then
-        [[ -s "$HOME/.ssh/touchid.pub" ]] || {
-            printf '%s\n' 'YubiKey indisponivel e chave Touch ID ausente; execute chezmoi apply.' >&2
-            exit 1
-        }
-        args[key_index]="$HOME/.ssh/touchid.pub"
-        # A scoped Apple agent handles biometrics without replacing the GPG agent.
-        exec /usr/bin/ssh-agent /bin/bash -c '
-            set -euo pipefail
-            SSH_ASKPASS=/usr/bin/true SSH_ASKPASS_REQUIRE=force \
-                /usr/bin/ssh-add -q -K -S /usr/lib/ssh-keychain.dylib
-            exec /usr/bin/ssh-keygen "$@"
-        ' git-touchid "${args[@]}" < "$scratch/payload" > "$scratch/signature"
+        if [[ -s "$HOME/.ssh/touchid.pub" ]]; then
+            args[key_index]="$HOME/.ssh/touchid.pub"
+            # A scoped Apple agent handles biometrics without replacing the GPG agent.
+            if /usr/bin/ssh-agent /bin/bash -c '
+                set -euo pipefail
+                SSH_ASKPASS=/usr/bin/true SSH_ASKPASS_REQUIRE=force \
+                    /usr/bin/ssh-add -q -K -S /usr/lib/ssh-keychain.dylib
+                exec /usr/bin/ssh-keygen "$@"
+            ' git-touchid "${args[@]}" < "$scratch/payload" > "$scratch/signature"; then
+                exit 0
+            fi
+        fi
     else
         linux_key="$HOME/.ssh/linux_fingerprint"
-        [[ -s "${linux_key}.pub" ]] || {
-            printf '%s\n' 'YubiKey indisponivel e chave biometrica Linux ausente; execute chezmoi apply.' >&2
-            exit 1
-        }
-        if command -v fprintd-verify >/dev/null 2>&1; then
-            printf '%s\n' 'YubiKey indisponivel. Toque no sensor de digital para assinar o commit...' >&2
-            fprintd-verify >&2 || {
-                printf '%s\n' 'Verificacao da digital falhou.' >&2
-                exit 1
-            }
+        if [[ -s "${linux_key}.pub" ]]; then
+            if ! command -v fprintd-verify >/dev/null 2>&1 || {
+                printf '%s\n' 'YubiKey indisponivel. Toque no sensor de digital para assinar o commit...' >&2
+                fprintd-verify >&2
+            }; then
+                args[key_index]="$linux_key"
+                if /usr/bin/ssh-keygen "${args[@]}" < "$scratch/payload" > "$scratch/signature"; then
+                    exit 0
+                fi
+            fi
         fi
-        args[key_index]="$linux_key"
+    fi
+    gh_key="$HOME/.ssh/github_signing"
+    if [[ -s "$gh_key" && -s "${gh_key}.pub" ]]; then
+        args[key_index]="$gh_key"
         exec /usr/bin/ssh-keygen "${args[@]}" < "$scratch/payload" > "$scratch/signature"
     fi
+    printf '%s\n' 'YubiKey indisponivel, biometria falhou e chave alternativa ausente; execute chezmoi apply.' >&2
+    exit 1
 )
 if [[ "$input" == - ]]; then
     cat "$scratch/signature"

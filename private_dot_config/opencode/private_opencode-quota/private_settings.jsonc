@@ -1,0 +1,16 @@
+{
+  "sidebar": {
+    "show": true
+  },
+  "toast": {
+    "afterReply": "off"
+  },
+  "providers": {
+    "pricing": {
+      "refreshConnectedProviders": true
+    }
+  },
+  "system": {
+    "oldCommands": false
+  }
+}

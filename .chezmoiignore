@@ -7,6 +7,7 @@ AGENTS.md
 LICENSE
 docs/
 relatorio-auditoria-desktop-workflow-2026-10-26.md
+openspec/
 
 # Version control
 .git/
@@ -71,7 +72,6 @@ keys/
 .zsh_plugins.zsh
 
 # Local agent history and one-off maintenance scripts are not dotfiles.
-.omo/
 .pi/
 !.pi/
 !.pi/agent/

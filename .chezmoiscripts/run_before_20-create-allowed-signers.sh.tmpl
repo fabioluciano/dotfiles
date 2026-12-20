@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ALLOWED_SIGNERS="$HOME/.ssh/allowed_signers"
-PUBLIC_KEYS=("$HOME/.ssh/yubikey.pub"{{ if eq .chezmoi.os "darwin" }} "$HOME/.ssh/touchid.pub"{{ else if eq .chezmoi.os "linux" }} "$HOME/.ssh/linux_fingerprint.pub"{{ end }})
+PUBLIC_KEYS=("$HOME/.ssh/yubikey.pub"{{ if eq .chezmoi.os "darwin" }} "$HOME/.ssh/touchid.pub"{{ else if eq .chezmoi.os "linux" }} "$HOME/.ssh/linux_fingerprint.pub"{{ end }} "$HOME/.ssh/github_signing.pub")
 SIGNER_EMAIL="{{ .email }}"
 
 mkdir -p "$HOME/.ssh"

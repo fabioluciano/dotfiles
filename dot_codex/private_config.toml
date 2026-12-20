@@ -69,3 +69,7 @@ hooks = true
 command = "/Users/fabioluciano/.local/share/mise/installs/pipx-headroom-ai/latest/bin/headroom"
 args = ["mcp", "serve"]
 # --- end Headroom MCP server ---
+
+[mcp_servers.codegraph]
+command = "codegraph"
+args = ["serve", "--mcp"]

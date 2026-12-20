@@ -53,6 +53,10 @@ alias reload='exec zsh -l'
 alias zshconfig='chezmoi edit ~/.zshrc'
 alias cls='clear'
 
+# yay: feed newlines so the "Packages to exclude" prompt never blocks.
+# yay's --noconfirm does not suppress that prompt, so a run without stdin hangs.
+alias yup="yes '' | yay -Syu --noconfirm"
+
 # Chezmoi helpers
 alias cm='chezmoi'
 alias cma='chezmoi apply'

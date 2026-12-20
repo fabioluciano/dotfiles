@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cortexkit/magic-context/master/assets/magic-context.schema.json",
+  "language": "pt",
+  // Historian e dreamer no mesmo provider com cota viva, tier flash (ambos
+  // rodam em background). So headroom esta habilitado (enabled_providers no
+  // opencode.json); o padrao do plugin aponta para Antigravity, que falha
+  // com 403 "service disabled" no Gemini e quota protection (>90%) no Claude.
+  // Ver subagent_invocations na tabela subagent_invocations do context.db.
+  "historian": {
+    "opencode": {
+      "model": "headroom/mimo-v2.6-flash",
+      "fallback_models": [
+        "headroom/gpt-6-luna",
+        "headroom/gemini-3.8-flash"
+      ]
+    }
+  },
+  "dreamer": {
+    "opencode": {
+      "model": "headroom/mimo-v2.6-flash",
+      "fallback_models": [
+        "headroom/gpt-6-luna",
+        "headroom/gemini-3.8-flash"
+      ]
+    }
+  },
+  "memory": {"git_commit_indexing":{"enabled":true}},
+  "mural": {"enabled":true},
+  "todowrite": {"enabled":true},
+  "keep_subagents": false
+}

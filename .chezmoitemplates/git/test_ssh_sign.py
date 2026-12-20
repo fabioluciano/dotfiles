@@ -104,5 +104,14 @@ class SigningTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, b"")
 
+        # When fingerprint fails and github_signing exists, signing uses github_signing
+        gh_key = self.home / ".ssh/github_signing"
+        subprocess.run(["/usr/bin/ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", str(gh_key)], check=True)
+        gh_pub = gh_key.with_suffix(".pub").read_text()
+        (self.home / "allowed").write_text("test@example.com " + gh_pub)
+        result = subprocess.run(["bash", str(SIGNER), "-Y", "sign", "-n", "git", "-f", str(self.home / ".ssh/yubikey.pub"), "-"], env=env, input=self.payload, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.verify(result.stdout, self.payload).returncode, 0)
+
 if __name__ == "__main__":
     unittest.main()
