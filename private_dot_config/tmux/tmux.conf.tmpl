@@ -238,7 +238,15 @@ set-option -gu @powerkit_plugin_jira_token
 set -g @powerkit_plugin_jira_keybinding_issues "M-j"
 
 #  Plugin: GitHub
-set -g @powerkit_plugin_github_repos "{{ .github_user }}/tmux-powerkit"
+set -g @powerkit_plugin_github_repos "\
+{{ .github_user }}/tmux-powerkit,\
+tessera-tiling/tessera-tiling,\
+tessera-tiling/aur-tessera-tiling,\
+tessera-tiling/homebrew-tessera-tiling,\
+tessera-tiling/pkg-tessera-tiling,\
+tessera-tiling/homepage,\
+tessera-tiling/.github,\
+tessera-tiling/winget-pkgs"
 # Use the tmux server environment; an empty custom option blocks this fallback.
 set-option -gu @powerkit_plugin_github_token
 set -g @powerkit_plugin_github_warning_threshold_issues "1"

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.laya.serve</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{ .chezmoi.homeDir }}/.local/share/mise/installs/python/latest/bin/laya-serve</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- laya-serve não aceita flags: bind e porta vêm de env. Loopback only: sem LAYA_API_KEY o
+         servidor aceita qualquer requisição, então não expor em 0.0.0.0. -->
+    <key>LAYA_HOST</key><string>127.0.0.1</string>
+    <key>LAYA_PORT</key><string>8765</string>
+    <!-- O find dispara 16 requests em voo; com o default 16 o laya rejeita o excedente com 503. -->
+    <key>LAYA_MAX_CONCURRENT</key><string>64</string>
+    <!-- Só os dois checkpoints que o judge do omp usa; o english ficaria residente à toa. -->
+    <key>LAYA_MODELS</key><string>typed-decisions,multilingual</string>
+    <!-- Sem teto, o cache MPS chega a 16 GB, vai para o swap e a primeira resposta passa dos 30 s
+         de timeout do omp. Frações da memória recomendada pelo Metal. -->
+    <key>PYTORCH_MPS_HIGH_WATERMARK_RATIO</key><string>0.3</string>
+    <key>PYTORCH_MPS_LOW_WATERMARK_RATIO</key><string>0.2</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>{{ .chezmoi.homeDir }}/Library/Logs/laya-serve.log</string>
+  <key>StandardErrorPath</key><string>{{ .chezmoi.homeDir }}/Library/Logs/laya-serve.error.log</string>
+</dict>
+</plist>

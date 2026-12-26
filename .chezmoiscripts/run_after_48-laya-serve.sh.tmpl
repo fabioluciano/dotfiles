@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Linux, todo apply. run_onchange gravaria sucesso e não tentaria de novo
+# se o python ou o XDG_RUNTIME_DIR ainda não existissem.
+# O LaunchAgent com.laya.serve continua só no macOS.
+set -euo pipefail
+{{ if eq .chezmoi.os "linux" -}}
+warn() { printf ':: warning: %s\n' "$*" >&2; }
+py="$HOME/.local/share/mise/installs/python/latest/bin/python"
+bin="$HOME/.local/share/mise/installs/python/latest/bin/laya-serve"
+[[ -x "$py" ]] || exit 0
+if [[ ! -x "$bin" ]]; then
+    "$py" -m pip install --disable-pip-version-check 'laya[serve]' || {
+        warn "não instalei laya[serve]"
+        exit 0
+    }
+fi
+[[ -x "$bin" ]] || exit 0
+command -v systemctl >/dev/null 2>&1 || exit 0
+[[ -n "${XDG_RUNTIME_DIR:-}" ]] || exit 0
+systemctl --user daemon-reload || {
+    warn "não foi possível recarregar unidades de usuário"
+    exit 0
+}
+if ! systemctl --user cat laya-serve.service >/dev/null 2>&1; then
+    warn "laya-serve.service ainda não está instalado"
+    exit 0
+fi
+systemctl --user enable laya-serve.service || warn "não foi possível habilitar laya-serve.service"
+if curl -sf -m 2 http://127.0.0.1:8765/health >/dev/null; then
+    exit 0
+fi
+systemctl --user restart laya-serve.service || warn "não foi possível reiniciar laya-serve.service"
+for _ in $(seq 1 30); do
+    curl -sf -m 2 http://127.0.0.1:8765/health >/dev/null && exit 0
+    sleep 2
+done
+warn "laya não respondeu em 127.0.0.1:8765/health"
+{{ end -}}

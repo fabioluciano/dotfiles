@@ -85,3 +85,4 @@ If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is 
 
 @RTK.md
 @../.config/openspec/AGENTS.md
+@/Users/fabioluciano/.claude/pstack-models.md

@@ -26,16 +26,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/fabioluciano/.local/share/mise/installs/pipx-headroom-ai/latest/bin/headroom init hook ensure --profile init-user --marker headroom-init-codex",
-            "timeout": 60
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
             "command": "rtk hook codex"
           }
         ]
@@ -57,16 +47,6 @@
           {
             "type": "command",
             "command": "aws agent-toolkit update-skill --hook --agent codex --no-cli-auto-prompt || true",
-            "timeout": 60
-          }
-        ]
-      },
-      {
-        "matcher": "startup|resume",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/fabioluciano/.local/share/mise/installs/pipx-headroom-ai/latest/bin/headroom init hook ensure --profile init-user --marker headroom-init-codex",
             "timeout": 60
           }
         ]

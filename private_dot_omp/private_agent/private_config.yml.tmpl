@@ -12,21 +12,19 @@ computer:
 generate_image:
   enabled: false
 modelRoles:
-  default: proxy/gemini-4-hydrogen
+  default: proxy/gemini-4-neon
   smol: proxy/gemini-3.8-flash
   slow: proxy/gemini-4-neon
   vision: proxy/gemini-4-hydrogen
   plan: proxy/gemini-4-neon
   designer: proxy/gemini-4-hydrogen
   commit: proxy/gemini-3.8-flash
-  tiny: proxy/gemini-2.5-flash-lite
-  task: proxy/gemini-4-hydrogen,proxy/claude-sonnet-5-5
+  tiny: proxy/minimax-m3.1-flash
+  task: proxy/gemini-4-hydrogen,proxy/claude-sonnet-5-6
   advisor: proxy/gemini-4-hydrogen
   memory: proxy/gemini-3.8-flash
-  # Clef: modelo de decisão (respostas tipadas com probabilidade) da Workers AI; credencial via /login cloudflare-workers-ai.
-  judge: cloudflare-workers-ai/@cf/cloudflare/clef
+  judge: laya/typed-decisions
   web: web/parallel
-# Antigravity (CPA) rejects omp's full default prompt with bare 429 RESOURCE_EXHAUSTED; use a lean template there.
 systemPromptTemplates:
   "proxy/gemini-": ~/.omp/agent/prompts/antigravity.md
 contextFiles:
@@ -35,6 +33,10 @@ contextFiles:
 advisor:
   enabled: true
   reviewMode: agent-end
+judgment:
+  attemptTimeoutMs: 30000
+find:
+  timeoutMs: 120000
 retry:
   usageAwareFallback: false
   usageReservePct: 0
@@ -45,158 +47,166 @@ retry:
   rateLimitWalksChain: true
   fallbackChains:
     default:
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-neon"
+      - "proxy/gemini-4-hydrogen-high"
       - "proxy/gemini-4-hydrogen-xhigh"
-      - "proxy/gemini-3.8-flash"
+      - "proxy/gpt-6.1-terra"
       - "proxy/gpt-6-luna"
-      - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4-pro"
-      - "proxy/claude-sonnet-5-5"
-      - "proxy/minimax-m4"
-      - "proxy/mimo-v2.6-pro"
-      - "proxy/copilot/fusion-standard"
-    smol:
-      - "proxy/gemini-3.5-flash-lite"
-      - "proxy/gemini-2.5-flash-lite"
-      - "proxy/gemini-3.8-flash"
-      - "proxy/gemini-3-flash"
       - "proxy/gemini-4-neon"
       - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-hydrogen-xhigh"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
       - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4.1-flash"
-      - "proxy/claude-haiku-5-5"
+      - "proxy/minimax-m4"
+      - "proxy/claude-sonnet-5-6"
+      - "proxy/mimo-v2.6-pro"
+    smol:
+      - "proxy/gemini-3.6-flash"
+      - "proxy/gemini-3.1-flash-lite"
+      - "proxy/gemini-3.5-flash-lite"
+      - "proxy/gemini-4-hydrogen"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/gemini-3.8-flash"
+      - "proxy/gemini-4-neon"
+      - "proxy/grok-4.7"
+      - "proxy/gpt-6.1-terra"
+      - "proxy/muse-spark-1.3-contributor"
       - "proxy/minimax-m3.1-flash"
+      - "proxy/claude-haiku-5-5"
       - "proxy/mimo-v2.6-flash"
     slow:
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-neon"
-      - "proxy/gemini-4-hydrogen-tiered-xhigh"
-      - "proxy/gemini-4-hydrogen-xhigh"
-      - "proxy/gemini-3.8-flash"
-      - "proxy/gpt-5.6-terra"
-      - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4-pro"
-      - "proxy/claude-opus-5-5"
-      - "proxy/minimax-m4"
-      - "proxy/mimo-v2.6-pro"
-      - "proxy/copilot/fusion-standard"
-    vision:
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-neon"
       - "proxy/gemini-4-hydrogen-high"
-      - "proxy/gemini-3.8-flash"
-      - "proxy/gemini-3.1-flash-image"
-      - "proxy/gpt-5.6-luna"
-      - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4.1-flash"
-      - "proxy/claude-sonnet-5-5"
-      - "proxy/minimax-m4"
-      - "proxy/mimo-v2.6-pro"
-      - "proxy/copilot/fusion-standard"
-    plan:
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-neon"
-      - "proxy/gemini-4-hydrogen-tiered-high"
-      - "proxy/gemini-4-hydrogen-tiered-xhigh"
-      - "proxy/gemini-3.8-flash"
-      - "proxy/gpt-5.6-terra"
-      - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4-pro"
-      - "proxy/claude-opus-5-5"
-      - "proxy/minimax-m4"
-      - "proxy/mimo-v2.6-pro"
-      - "proxy/copilot/fusion-standard"
-    designer:
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-neon"
       - "proxy/gemini-4-hydrogen-xhigh"
-      - "proxy/gemini-3.8-flash"
+      - "proxy/gpt-6.1-terra"
+      - "proxy/gpt-6-luna"
+      - "proxy/gemini-4-neon"
+      - "proxy/gemini-4-hydrogen"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
+      - "proxy/gpt-6.2-sol"
+      - "proxy/muse-spark-1.3-contributor"
+      - "proxy/minimax-m4"
+      - "proxy/claude-opus-5-6"
+      - "proxy/mimo-v2.6-pro"
+    vision:
+      - "proxy/gemini-4-hydrogen-high"
+      - "proxy/gemini-4-neon"
+      - "proxy/gpt-6-luna"
       - "proxy/gemini-3.1-flash-image"
+      - "proxy/gpt-6.1-terra"
+      - "proxy/gemini-4-hydrogen"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
+      - "proxy/muse-spark-1.3-contributor"
+      - "proxy/minimax-m4"
+      - "proxy/claude-sonnet-5-6"
+      - "proxy/mimo-v2.6-pro"
+    plan:
+      - "proxy/gemini-4-hydrogen-high"
+      - "proxy/gemini-4-hydrogen-xhigh"
+      - "proxy/gpt-6.1-terra"
+      - "proxy/gpt-6-luna"
+      - "proxy/gemini-4-neon"
+      - "proxy/gemini-4-hydrogen"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
+      - "proxy/gpt-6.2-sol"
+      - "proxy/muse-spark-1.3-contributor"
+      - "proxy/minimax-m4"
+      - "proxy/claude-sonnet-5-6"
+      - "proxy/mimo-v2.6-pro"
+    designer:
+      - "proxy/gemini-4-hydrogen-high"
+      - "proxy/gemini-4-neon"
+      - "proxy/gpt-6-luna"
+      - "proxy/gemini-3.1-flash-image"
+      - "proxy/gpt-6.1-terra"
+      - "proxy/gemini-4-hydrogen"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
+      - "proxy/muse-spark-1.3-contributor"
+      - "proxy/minimax-m4"
+      - "proxy/claude-sonnet-5-6"
+      - "proxy/mimo-v2.6-pro"
+    commit:
+      - "proxy/gemini-3.6-flash"
+      - "proxy/gemini-3.1-flash-lite"
+      - "proxy/gemini-3.5-flash-lite"
+      - "proxy/gemini-3.8-flash"
+      - "proxy/gemini-4-hydrogen"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
       - "proxy/gpt-6-luna"
       - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4.1-flash"
-      - "proxy/claude-sonnet-5-5"
-      - "proxy/minimax-m4"
-      - "proxy/mimo-v2.6-pro"
-      - "proxy/copilot/fusion-standard"
-    commit:
-      - "proxy/gemini-3.5-flash-lite"
-      - "proxy/gemini-2.5-flash-lite"
-      - "proxy/gemini-3.8-flash"
-      - "proxy/gemini-3-flash"
-      - "proxy/gemini-4-neon"
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-hydrogen-xhigh"
-      - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4-pro"
       - "proxy/minimax-m3.1-flash"
       - "proxy/claude-haiku-5-5"
       - "proxy/mimo-v2.6-flash"
     tiny:
-      - "proxy/gemini-2.5-flash-lite"
+      - "proxy/gemini-3.6-flash"
+      - "proxy/gemini-3.1-flash-lite"
       - "proxy/gemini-3.5-flash-lite"
       - "proxy/gemini-3.8-flash"
-      - "proxy/gemini-2.5-flash"
-      - "proxy/gemini-4-neon"
       - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-hydrogen-xhigh"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
+      - "proxy/gpt-6-luna"
       - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
       - "proxy/minimax-m3.1-flash"
-      - "proxy/deepseek-v4.1-flash"
       - "proxy/claude-haiku-5-5"
       - "proxy/mimo-v2.6-flash"
     task:
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-neon"
       - "proxy/gemini-4-hydrogen-high"
+      - "proxy/gemini-4-hydrogen-xhigh"
+      - "proxy/gpt-6.1-terra"
+      - "proxy/gpt-6-luna"
+      - "proxy/gemini-4-neon"
+      - "proxy/gemini-4-hydrogen"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
+      - "proxy/muse-spark-1.3-contributor"
+      - "proxy/minimax-m4"
+      - "proxy/claude-sonnet-5-6"
+      - "proxy/mimo-v2.6-pro"
+    advisor:
+      - "proxy/gpt-6.1-terra"
+      - "proxy/gemini-4-hydrogen-high"
+      - "proxy/gpt-6-luna"
+      - "proxy/gemini-4-hydrogen-xhigh"
+      - "proxy/gemini-4-neon"
+      - "proxy/gemini-4-hydrogen"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
+      - "proxy/muse-spark-1.3-contributor"
+      - "proxy/minimax-m4"
+      - "proxy/claude-sonnet-5-6"
+      - "proxy/mimo-v2.6-pro"
+    memory:
+      - "proxy/gemini-3.6-flash"
+      - "proxy/gemini-3.1-flash-lite"
+      - "proxy/gemini-3.5-flash-lite"
       - "proxy/gemini-3.8-flash"
+      - "proxy/gemini-4-neon"
+      - "proxy/gemini-4-hydrogen"
+      - "proxy/gemini-4-hydrogen-medium"
+      - "proxy/gemini-helium"
+      - "proxy/grok-4.7"
       - "proxy/gpt-6-luna"
       - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4.1-flash"
-      - "proxy/claude-sonnet-5-5"
-      - "proxy/minimax-m4"
-      - "proxy/mimo-v2.6-pro"
-      - "proxy/copilot/fusion-standard"
-    advisor:
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-neon"
-      - "proxy/gemini-4-hydrogen-tiered-xhigh"
-      - "proxy/gemini-3.8-flash"
-      - "proxy/gpt-5.6-terra"
-      - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4.1-flash"
-      - "proxy/minimax-m4"
-      - "proxy/claude-sonnet-5-5"
-      - "proxy/mimo-v2.6-pro"
-      - "proxy/copilot/fusion-standard"
-    memory:
-      - "proxy/gemini-3.5-flash-lite"
-      - "proxy/gemini-2.5-flash-lite"
-      - "proxy/gemini-3.8-flash"
-      - "proxy/gemini-3-flash"
-      - "proxy/gemini-4-neon"
-      - "proxy/gemini-4-hydrogen"
-      - "proxy/gemini-4-hydrogen-xhigh"
-      - "proxy/muse-spark-1.3-contributor"
-      - "proxy/grok-4.3"
-      - "proxy/deepseek-v4-pro"
       - "proxy/minimax-m3.1-flash"
       - "proxy/claude-haiku-5-5"
       - "proxy/mimo-v2.6-flash"
     judge:
-      - "proxy/gemini-decision-1"
+      - "laya/multilingual"
+      - "cloudflare-workers-ai/@cf/cloudflare/clef"
       - "cloudflare-workers-ai/@cf/cloudflare/clef-flash"
     image: []
     web:
@@ -204,30 +214,14 @@ retry:
       - "web/exa"
       - "web/firecrawl"
 compaction:
-  modelThresholds:
-    "proxy/gemini-4-hydrogen": "f150000"
-    "proxy/gemini-4-hydrogen-xhigh": "f150000"
-    "proxy/gemini-4-hydrogen-tiered-xhigh": "f150000"
-    "proxy/gemini-4-hydrogen-high": "f150000"
-    "proxy/gemini-4-hydrogen-tiered-high": "f150000"
-    "proxy/gemini-3.5-flash-lite": "f150000"
-    "proxy/gemini-3.1-flash-image": "f150000"
-    "proxy/gemini-3-flash": "f150000"
-    "proxy/gemini-2.5-flash-lite": "f150000"
-    "proxy/gemini-2.5-flash": "f150000"
-    "proxy/gpt-6-luna": "f150000"
-    "proxy/gpt-5.6-terra": "f150000"
-    "proxy/gpt-5.6-luna": "f150000"
-    "proxy/mimo-v2.6-pro": "f150000"
-    "proxy/mimo-v2.6-flash": "f150000"
-    "proxy/gemini-4-neon": "f150000"
-    "proxy/gemini-3.8-flash": "f150000"
+  methodOrder: [snapcompact, handoff, spotlight, shake, smolscan, soft]
+  modelThresholds: {}
   idleEnabled: true
   idleThresholdTokens: 400000
   experimentalContextManagement: true
   handoffSaveToDisk: true
 snapcompact:
-  systemPrompt: none
+  systemPrompt: agents-md
   toolResults: true
 branchSummary:
   enabled: true
@@ -306,8 +300,8 @@ mnemopi:
   autoRecall: true
   autoRetain: true
   retainEveryNTurns: 8
-  injectionTokenLimit: 1500
-  recallLimit: 6
+  injectionTokenLimit: 4000
+  recallLimit: 12
   recallContextTurns: 5
   polyphonicRecall: true
   proactiveLinking: true
@@ -321,8 +315,8 @@ skills:
 defaultThinkingLevel: auto
 statusLine:
   preset: custom
-  leftSegments: [vim, model, mode, path, git, pr, status]
-  rightSegments: [session_name, token_total, cost, context_pct]
+  leftSegments: [ vim, model, mode, path, git, pr, status ]
+  rightSegments: [ session_name, token_total, cost, context_pct ]
   showHookStatus: false
   separator: slash
   contextLine: percentage
@@ -341,7 +335,7 @@ update:
 features:
   unexpectedStopDetection: none
 contextPromotion:
-  enabled: true
+  enabled: false
 autolearn:
   enabled: true
   autoContinue: false
@@ -362,10 +356,20 @@ mcp:
 plan:
   autosave: true
 display:
-  showTokenUsage: true
-  showTurnTime: true
   cacheMissMarker: true
   subagentLivePreview: true
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
+      - request.delta
 secrets:
   enabled: "on"
 dev:

@@ -1117,6 +1117,26 @@ oauth:
   # Core auth auto-refresh and manual refresh-all worker pool size (OAuth/file-based auth token refresh).
   # When > 0, overrides the default worker count (16).
   auth-auto-refresh-workers: 16
+  model-alias:
+    # O pool aistudio2api so expoe o nome base; as contas antigravity expoem variantes
+    # com o nivel de thinking fixo no ID. Estes aliases fazem o base responder tambem
+    # sob os IDs sufixados usados nas fallbackChains do omp, para o elo nao ficar sem
+    # rota quando o pool aistudio entra em cooldown. fork: true mantem o nome base.
+    # ATENCAO: quando o aistudio2api atende um ID sufixado, o nivel fixo do nome e
+    # perdido (vale o effort padrao do base).
+    aistudio2api:
+      - name: "gemini-4-hydrogen"
+        alias: "gemini-4-hydrogen-high"
+        fork: true
+      - name: "gemini-4-hydrogen"
+        alias: "gemini-4-hydrogen-xhigh"
+        fork: true
+      - name: "gemini-4-hydrogen"
+        alias: "gemini-4-hydrogen-tiered-high"
+        fork: true
+      - name: "gemini-4-hydrogen"
+        alias: "gemini-4-hydrogen-tiered-xhigh"
+        fork: true
 
   # Global OAuth model name aliases (per channel)
   # These aliases rename model IDs for both model listing and request routing.
@@ -1619,19 +1639,12 @@ api-keys:
       keys:
         - api-key: "{{ $mmKey }}"
       models:
-        - name: "MiniMax-M2"
-        - name: "MiniMax-M2.1"
-        - name: "MiniMax-M2.1-lightning"
-        - name: "MiniMax-M2.5"
-        - name: "MiniMax-M2.5-highspeed"
-        - name: "MiniMax-M2.5-lightning"
-        - name: "MiniMax-M2.7"
-        - name: "MiniMax-M2.7-highspeed"
         - name: "MiniMax-M3"
           alias: "minimax-m3"
         - name: "MiniMax-M3.1-Flash"
           alias: "minimax-m3.1-flash"
         - name: "MiniMax-M3.1-Flash-Preview"
+        - name: "MiniMax-M4-Highspeed"
         - name: "MiniMax-M4"
           alias: "minimax-m4"
     {{- end }}

@@ -1,0 +1,17 @@
+[Unit]
+Description=Laya System One judge (loopback)
+
+[Service]
+Type=simple
+# laya-serve não aceita flags: bind e porta vêm de env. Loopback only: sem LAYA_API_KEY o
+# servidor aceita qualquer requisição, então não expor em 0.0.0.0.
+Environment=LAYA_HOST=127.0.0.1
+Environment=LAYA_PORT=8765
+# O find dispara 16 requests em voo; com o default 16 o laya rejeita o excedente com 503.
+Environment=LAYA_MAX_CONCURRENT=64
+ExecStart=%h/.local/share/mise/installs/python/latest/bin/laya-serve
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
