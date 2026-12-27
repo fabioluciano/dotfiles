@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+mcp add codegraph --command codegraph --args serve --args --mcp --args --no-telemetry --env CODEGRAPH_MCP_TOOLS "explore,node,search,callers,callees,impact,files,status" --timeout 15000
+mcp add gitmcp --type http --url "https://gitmcp.io/docs" --timeout 15000
+mcp add gh_grep --type http --url "https://mcp.grep.app" --timeout 8000
+mcp add git --command mcp-server-git --args --repository --args . --timeout 60000
+mcp add github --command github-mcp-server --args stdio --timeout 15000
+mcp add playwright --command playwright-mcp --timeout 30000
+
+lsp add typescript-language-server --command typescript-language-server --args --stdio --filetypes .ts --filetypes .tsx --filetypes .js --filetypes .jsx
+lsp add vscode-json-language-server --command vscode-json-language-server --args --stdio --filetypes .json --filetypes .jsonc
+lsp add vscode-html-language-server --command vscode-html-language-server --args --stdio --filetypes .html
+lsp add vscode-css-language-server --command vscode-css-language-server --args --stdio --filetypes .css --filetypes .scss --filetypes .less
+lsp add gopls --command gopls --filetypes .go
+lsp add rust-analyzer --command rust-analyzer --filetypes .rs
+lsp add lua-language-server --command lua-language-server --filetypes .lua
+lsp add yaml-language-server --command yaml-language-server --args --stdio --filetypes .yaml --filetypes .yml
+lsp add bash-language-server --command bash-language-server --args start --filetypes .sh --filetypes .bash
+lsp add biome --command biome --args lsp-proxy --filetypes .js --filetypes .jsx --filetypes .ts --filetypes .tsx --filetypes .json --filetypes .jsonc
+lsp add basedpyright --command basedpyright-langserver --args --stdio --filetypes .py --filetypes .pyi
+lsp add taplo --command taplo --args lsp --args stdio --filetypes .toml --root-markers .
+lsp add dockerfile-language-server --command docker-langserver --args --stdio --filetypes Dockerfile
+lsp add intelephense --command intelephense --args --stdio --filetypes .php
+lsp add oxlint --command oxlint --args --lsp --filetypes .js --filetypes .jsx --filetypes .ts --filetypes .tsx --filetypes .mjs --filetypes .cjs
+lsp add tinymist --command tinymist --args lsp --filetypes .typ
+lsp add ruff --command ruff --args server --filetypes .py
+lsp add zls --command zls --filetypes .zig
+lsp add elixir-ls --command elixir-ls --filetypes .ex --filetypes .exs
+lsp add marksman --command marksman --args server --filetypes .md
+lsp add angular-language-server --command omp-ngserver --args --stdio --filetypes .ts --filetypes .tsx --filetypes .html --root-markers angular.json
+lsp add vue-language-server --command vue-language-server --args --stdio --filetypes .vue
+lsp add tailwindcss-language-server --command tailwindcss-language-server --args --stdio --filetypes .html --filetypes .css --filetypes .js --filetypes .ts --filetypes .jsx --filetypes .tsx
+lsp add compose-language-service --command docker-compose-langserver --args --stdio --filetypes docker-compose.yml --filetypes docker-compose.yaml --filetypes compose.yml --filetypes compose.yaml
+lsp add sql-language-server --command sql-language-server --args up --args --method --args stdio --filetypes .sql
+lsp add helm-ls --command helm_ls --args serve --filetypes .yaml --filetypes .yml
+lsp add mdx-language-server --command mdx-language-server --args --stdio --filetypes .mdx
+lsp add cmake-language-server --command cmake-language-server --filetypes CMakeLists.txt --filetypes .cmake --root-markers CMakeLists.txt
