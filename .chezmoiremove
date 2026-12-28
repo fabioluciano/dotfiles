@@ -46,3 +46,7 @@ reasonix.toml
 .config/espanso
 .omp/agent/headroom
 .omp/agent/headroom-plugin
+.config/zed/keymap.json
+.config/zed/settings.json
+Library/Application Support/Zed/keymap.json
+Library/Application Support/Zed/settings.json

@@ -8,9 +8,7 @@ command -v dockutil >/dev/null 2>&1 || exit 0
 
 # Finder is always pinned by macOS — no need to add it manually.
 dock_items=(
-    /System/Applications/Apps.app
     /System/Applications/System\ Settings.app
-    /System/Applications/App\ Store.app
     ''
     /Applications/Safari.app
     /Applications/Firefox.app
@@ -21,34 +19,27 @@ dock_items=(
     /Applications/WhatsApp.app
     /Applications/Telegram.app
     /Applications/Discord.app
+{{ else }}
+    /Applications/Microsoft\ Teams.app
 {{ end }}
     ''
     /System/Applications/Calendar.app
-    /System/Applications/Reminders.app
     /System/Applications/Notes.app
     /Applications/Obsidian.app
-    ''
-    /Applications/OpenSuperWhisper.app
-    ''
-    /Applications/Ghostty.app
-    /Applications/Visual\ Studio\ Code.app
-    /Applications/Zed.app
-    /Applications/DBeaver.app
-    /Applications/Bruno.app
-{{ if ne (includeTemplate "is-work-machine.tmpl" .) "true" }}
-    /Applications/Parallels\ Desktop.app
-{{ end }}
-    /Applications/Davit.app
-    ''
 {{ if eq (includeTemplate "is-work-machine.tmpl" .) "true" }}
-    /Applications/Microsoft\ Teams.app
     /Applications/ONLYOFFICE.app
 {{ end }}
     ''
-    /Applications/Spotify.app
+    /Applications/Ghostty.app
+    /Applications/RSCode.app
+    /Applications/DBeaver.app
+    /Applications/Bruno.app
+    /Applications/Kiri.app
 {{ if ne (includeTemplate "is-work-machine.tmpl" .) "true" }}
-    /Applications/NetNewsWire.app
+    /Applications/Parallels\ Desktop.app
 {{ end }}
+    ''
+    /Applications/Spotify.app
 )
 
 # Leave the current Dock intact and fail so chezmoi retries if an app is missing.

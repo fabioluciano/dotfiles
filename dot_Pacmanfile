@@ -106,7 +106,6 @@ plantuml
 postgresql-libs
 python-pynvim
 visual-studio-code-bin
-zed
 
 # BUILD, LANGUAGE & PROJECT TOOLING
 act

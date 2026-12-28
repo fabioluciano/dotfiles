@@ -48,7 +48,6 @@ CATEGORIES = (
         (
             "com.mitchellh.ghostty.desktop",
             "com.microsoft.VSCode.desktop",
-            "dev.zed.Zed.desktop",
             "io.dbeaver.DBeaver.desktop",
             "bruno.desktop",
             "virt-manager.desktop",

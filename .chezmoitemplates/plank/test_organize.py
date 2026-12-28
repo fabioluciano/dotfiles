@@ -111,7 +111,6 @@ class OrganizeTests(unittest.TestCase):
             ("logseq", "logseq.desktop"),
             ("ghostty", "com.mitchellh.ghostty.desktop"),
             ("vscode", "com.microsoft.VSCode.desktop"),
-            ("zed", "dev.zed.Zed.desktop"),
             ("dbeaver", "io.dbeaver.DBeaver.desktop"),
             ("bruno", "bruno.desktop"),
             ("parallels", "virt-manager.desktop"),

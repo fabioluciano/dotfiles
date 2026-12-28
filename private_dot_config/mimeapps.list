@@ -47,7 +47,6 @@ x-scheme-handler/webcals=userapp-Thunderbird-07YDV3.desktop;
 text/calendar=userapp-Thunderbird-07YDV3.desktop;
 application/x-extension-ics=userapp-Thunderbird-07YDV3.desktop;
 x-scheme-handler/net.thunderbird=userapp-Thunderbird-UX9CV3.desktop;
-text/markdown=dev.zed.Zed.desktop;
 application/pdf=org.gnome.Evince.desktop;
 text/html=firefox.desktop;
 x-scheme-handler/http=firefox.desktop;
