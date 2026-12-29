@@ -10,21 +10,11 @@
   },
   "permissions": {
     "allow": [
-      "mcp__codegraph__*"
+      "mcp__spannercg__*"
     ]
   },
   "model": "opus",
   "hooks": {
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "codegraph prompt-hook"
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Bash",

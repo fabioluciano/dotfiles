@@ -1,0 +1,3 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $server := dict "type" "stdio" "command" "mise" "args" (list "exec" "--" "spannercg" "serve" "--mcp" "--no-watch") -}}
+{{ .chezmoi.stdin | trim | default "{}" | fromJson | deleteValueAtPath "mcpServers.codegraph" | setValueAtPath "mcpServers.spannercg" $server | toPrettyJson }}

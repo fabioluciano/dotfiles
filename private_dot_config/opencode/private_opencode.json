@@ -20,17 +20,17 @@
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "servers": {
-      "codegraph": {
+      "spannercg": {
         "type": "local",
         "command": [
-          "codegraph",
+          "mise",
+          "exec",
+          "--",
+          "spannercg",
           "serve",
           "--mcp",
-          "--no-telemetry"
+          "--no-watch"
         ],
-        "environment": {
-          "CODEGRAPH_MCP_TOOLS": "explore,node,search,callers,callees,impact,files,status"
-        },
         "disabled": false,
         "codemode": false
       },
@@ -609,39 +609,89 @@
     }
   },
   "model": "headroom/claude-sonnet-5-5",
-  "enabled_providers": ["headroom"],
+  "enabled_providers": [
+    "headroom"
+  ],
   "lsp": {
     "taplo": {
-      "command": ["taplo", "lsp", "stdio"],
-      "extensions": [".toml"]
+      "command": [
+        "taplo",
+        "lsp",
+        "stdio"
+      ],
+      "extensions": [
+        ".toml"
+      ]
     },
     "cmake-language-server": {
-      "command": ["cmake-language-server"],
-      "extensions": [".cmake"]
+      "command": [
+        "cmake-language-server"
+      ],
+      "extensions": [
+        ".cmake"
+      ]
     },
     "ruff": {
-      "command": ["ruff", "server"],
-      "extensions": [".py", ".pyi"]
+      "command": [
+        "ruff",
+        "server"
+      ],
+      "extensions": [
+        ".py",
+        ".pyi"
+      ]
     },
     "marksman": {
-      "command": ["marksman", "server"],
-      "extensions": [".md", ".markdown"]
+      "command": [
+        "marksman",
+        "server"
+      ],
+      "extensions": [
+        ".md",
+        ".markdown"
+      ]
     },
     "dockerls": {
-      "command": ["docker-langserver", "--stdio"],
-      "extensions": [".dockerfile", "Dockerfile"]
+      "command": [
+        "docker-langserver",
+        "--stdio"
+      ],
+      "extensions": [
+        ".dockerfile",
+        "Dockerfile"
+      ]
     },
     "vscode-html-language-server": {
-      "command": ["vscode-html-language-server", "--stdio"],
-      "extensions": [".html", ".htm"]
+      "command": [
+        "vscode-html-language-server",
+        "--stdio"
+      ],
+      "extensions": [
+        ".html",
+        ".htm"
+      ]
     },
     "vscode-css-language-server": {
-      "command": ["vscode-css-language-server", "--stdio"],
-      "extensions": [".css", ".scss", ".sass", ".less"]
+      "command": [
+        "vscode-css-language-server",
+        "--stdio"
+      ],
+      "extensions": [
+        ".css",
+        ".scss",
+        ".sass",
+        ".less"
+      ]
     },
     "vscode-json-language-server": {
-      "command": ["vscode-json-language-server", "--stdio"],
-      "extensions": [".json", ".jsonc"]
+      "command": [
+        "vscode-json-language-server",
+        "--stdio"
+      ],
+      "extensions": [
+        ".json",
+        ".jsonc"
+      ]
     }
   }
 }

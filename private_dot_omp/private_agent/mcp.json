@@ -2,17 +2,17 @@
   "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
   "disabledServers": [],
   "mcpServers": {
-    "codegraph": {
-      "command": "codegraph",
+    "spannercg": {
+      "command": "mise",
       "args": [
+        "exec",
+        "--",
+        "spannercg",
         "serve",
         "--mcp",
-        "--no-telemetry"
+        "--no-watch"
       ],
-      "env": {
-        "CODEGRAPH_MCP_TOOLS": "explore,node,search,callers,callees,impact,files,status"
-      },
-      "timeout": 15000
+      "instructions": false
     },
     "gitmcp": {
       "type": "http",

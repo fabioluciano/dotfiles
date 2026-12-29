@@ -411,9 +411,17 @@ For persistent model changes, edit `modelRoles` in the source template and run
 `chezmoi apply ~/.omp/agent/config.yml`. There is no provider matrix or profile
 synchronization; models and endpoints come from the native OMP catalog. OMP extensions are listed in `dot_OmpPlugins`.
 
-CodeGraph's CLI is managed by mise and exposed to OMP as an MCP server
-(`codegraph serve --mcp` in `mcp.json`). Run `codegraph init` in each project
-to build its local index; auto-sync keeps it fresh.
+SpannerCG is installed by mise and available globally as an MCP server. Its
+local SQLite index needs no Docker or cloud service. Run these commands from
+the checkout to build the index and update it after changes:
+
+```sh
+mise exec -- spannercg index --no-store-source
+mise exec -- spannercg sync --no-store-source
+```
+
+The index stays in `.spannercg/` and is not committed. Opening an agent does
+not index or sync a project.
 
 Retired configuration files are removed through `.chezmoiremove`; session
 history and authentication stores are preserved. Removing a package from a

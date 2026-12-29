@@ -8,6 +8,7 @@
 .mimocode/
 .codewhale/
 .codegraph/
+.spannercg/
 .serena/
 .playwright-mcp/
 .idea/
@@ -69,3 +70,5 @@ coverage/
 
 # Personal notes
 notes.txt
+
+**/.claude/settings.local.json

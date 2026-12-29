@@ -5,7 +5,7 @@
 Whenever starting work in a session or addressing a repository-related task:
 
 1. **Read the repository conventions first** — the project's own `AGENTS.md`, docs and build files, before exploring or changing code.
-2. **Search before opening** — locate the relevant files with `mcp__codegraph_explore` when the project is indexed, else `grep`/`glob` (or `ast_grep` for structure); never open guessed paths.
+2. **Search before opening** — use `mcp__spannercg_explore` for indexed projects; otherwise use `grep`, `glob`, or `ast_grep` as appropriate. Never open guessed paths.
 3. **Call only tools that exist in this session** — every tool, MCP included, is a native top-level tool in the session's inventory; call it directly by its exact name (MCP tools: `mcp__<server>_<tool>`), never through `bash` or `read`. A tool that is not listed does not exist: skip it, and never retry it with another spelling.
 
 ---
@@ -25,13 +25,13 @@ Whenever starting work in a session or addressing a repository-related task:
 
 ## Tool Selection Principles
 
-- **Code search**: `mcp__codegraph_*` (indexed structure, see below), `grep` (regex over files), `glob` (names/structure), `ast_grep` (AST patterns), `lsp` (definitions, references, diagnostics, hover).
+- **Code search**: `mcp__spannercg_explore` (indexed structure), `grep` (literal text), `glob` (paths), `ast_grep` (syntax), and `lsp` (definitions, references, diagnostics, hover).
 - **Files**: `read` with a line-range selector for inspection, `edit` for surgical changes, `write` only for new files or full rewrites.
 - **Shell**: `bash` only for build, tests, linters, package managers and git.
 - **MCP servers (ALWAYS use the ones available)**: when an MCP server fits the task, you MUST use it instead of guessing or falling back to a weaker tool. MCP tools are native top-level tools; call exact names directly.
 - **Strict Schema Adherence (Zero Parameter Hallucination)**: never invoke an MCP tool with guessed names or parameters. The session's tool inventory is the only source of truth for names and schemas; a tool that is not listed there does not exist: skip it and do not probe it through another path.
 - **Which server for what** (use whichever of these is mounted):
-  - `codegraph`: in a project with a `.codegraph/` index, call `mcp__codegraph_explore` first to locate and understand code (how X works, where X is, impact of a change, call paths) instead of exploratory `grep`/`read`. Before editing, `read` the exact line range it pointed to: `edit` needs the `[FILE#TAG]` snapshot only `read` produces. Narrower tools: `mcp__codegraph_node` (one symbol or file), `_search`, `_callers`, `_callees`, `_impact`, `_files`, `_status`. No index (the `omp` wrapper normally runs `codegraph init`) or empty result: fall back to `grep`/`read`/`lsp`.
+  - `spannercg`: use `mcp__spannercg_explore` first for call paths and change impact when the checkout has a `.spannercg/` index. Use the working tree and LSP for changes not in the index. Fall back to `grep`/`glob`/`read` when the tool or index is unavailable. Indexing and sync are opt-in.
   - `gh_grep`: real-world public code examples (literal code syntax queries only).
   - `gitmcp`: up-to-date docs/code of any public GitHub repo (`https://gitmcp.io/docs`; prefer over stale training data for third-party libraries).
   - `github`: GitHub platform operations; creating issues/PRs, commenting, pushing or triggering workflows needs explicit user instruction.

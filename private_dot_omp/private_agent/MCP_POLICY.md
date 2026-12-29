@@ -4,7 +4,7 @@ When an MCP server below fits the task and its tool is available, use it before 
 
 | Server | When to use it |
 | --- | --- |
-| `codegraph` | In an indexed repository, start with `mcp__codegraph_explore` for code structure, call paths, and change impact. Use a narrower graph tool for a specific follow-up. Use `grep`, `glob`, or `read` for literal text, unindexed files, or gaps in the graph. |
+| `spannercg` | In an indexed checkout, start with `mcp__spannercg_explore` for code structure, call paths, and change impact. Use `grep`, `glob`, `read`, or LSP for literal text, unindexed files, or changes not in the index. |
 | `git` | Inspect local repository status, diffs, history, and commits. Verify that the server targets the intended checkout. Use the Git CLI if the server lacks the operation or targets a different checkout. |
 | `github` | Read GitHub issues, pull requests, reviews, and workflow runs. Create or update GitHub resources only when the user explicitly requests it. |
 | `gitmcp` | Fetch documentation or inspect source from a known public GitHub repository. Prefer it over general web search for repository-specific questions. |

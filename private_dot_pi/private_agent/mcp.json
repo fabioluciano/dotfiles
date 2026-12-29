@@ -31,11 +31,15 @@
       ],
       "timeout": 15
     },
-    "codegraph": {
-      "command": "codegraph",
+    "spannercg": {
+      "command": "mise",
       "args": [
+        "exec",
+        "--",
+        "spannercg",
         "serve",
-        "--mcp"
+        "--mcp",
+        "--no-watch"
       ],
       "exposure": "direct"
     }

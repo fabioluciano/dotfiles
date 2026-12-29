@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-mcp add codegraph --command codegraph --args serve --args --mcp --args --no-telemetry --env CODEGRAPH_MCP_TOOLS "explore,node,search,callers,callees,impact,files,status" --timeout 15000
+mcp add spannercg --command mise --args exec --args -- --args spannercg --args serve --args --mcp --args --no-watch --timeout 15000
 mcp add gitmcp --type http --url "https://gitmcp.io/docs" --timeout 15000
 mcp add gh_grep --type http --url "https://mcp.grep.app" --timeout 8000
 mcp add git --command mcp-server-git --args --repository --args . --timeout 60000

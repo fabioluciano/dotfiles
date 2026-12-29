@@ -5,6 +5,7 @@
 .codewhale/
 .commandcode/
 .serena/
+.spannercg/
 node_modules
 .slim/deepwork/
 .cortexkit

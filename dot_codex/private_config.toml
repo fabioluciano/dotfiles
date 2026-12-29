@@ -62,8 +62,6 @@ trusted_hash = "sha256:4a8ab9a60100e0b664932503e16d7ec15961b5cfc810aa2d19dbd2bdb
 [hooks.state."/Users/fabioluciano/.codex/hooks.json:pre_tool_use:1:0"]
 trusted_hash = "sha256:be6c6fcb2978ea348dd05101efed0afcf00efcbfb5d7e78949108142c875a77d"
 
-[hooks.state."/Users/fabioluciano/.codex/hooks.json:user_prompt_submit:1:0"]
-trusted_hash = "sha256:d452fd49bd5e71f08400dabf96ca085f282b302ccc63983afe77551f479f323f"
 [plugins."stripe@openai-curated"]
 enabled = true
 
@@ -75,9 +73,9 @@ enabled = true
 # --- Headroom init features ---
 hooks = true
 # --- end Headroom init features ---
-[mcp_servers.codegraph]
-command = "codegraph"
-args = ["serve", "--mcp"]
+[mcp_servers.spannercg]
+command = "mise"
+args = ["exec", "--", "spannercg", "serve", "--mcp", "--no-watch"]
 
 [marketplaces.pstack-claude]
 source_type = "git"
